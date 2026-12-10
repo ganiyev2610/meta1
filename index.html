@@ -1,877 +1,1648 @@
 <!DOCTYPE html>
-<html lang="uz" class="scroll-smooth">
+<html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apple (Oʻzbekiston)</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Inter Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-                    },
-                    colors: {
-                        appleDark: '#161617',
-                        appleBlack: '#000000',
-                        appleGray: '#f5f5f7',
-                        appleBlue: '#0071e3',
-                        appleBlueHover: '#0077ed',
-                        appleTextDark: '#1d1d1f',
-                        appleTextGray: '#86868b',
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IELTS STUDIO — Ganiyev & Rakhimov</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            pure: {
+              white: '#FFFFFF',
+              black: '#000000',
+            },
+            mono: {
+              50: '#FAFAFA',
+              100: '#F4F4F5',
+              200: '#E4E4E7',
+              300: '#D4D4D8',
+              400: '#A1A1AA',
+              500: '#71717A',
+              600: '#52525B',
+              700: '#3F3F46',
+              800: '#27272A',
+              900: '#18181B',
             }
+          }
         }
-    </script>
+      }
+    }
+  </script>
+  <style>
+    /* Qat'iy monoxrom qoidasi — hech qanday rangli elementlarga yo'l qo'yilmaydi */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      background-color: #FFFFFF;
+      color: #000000;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    /* Custom Monochrome Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F4F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A1A1AA;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52525B;
+    }
+    .tab-panel {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Grayscale filter safeguard for any browser native icons */
+    svg, img {
+      filter: grayscale(100%);
+    }
+  </style>
 </head>
-<body class="bg-white text-appleTextDark font-sans antialiased selection:bg-appleBlue selection:text-white overflow-x-hidden">
+<body class="bg-white text-black min-h-screen flex flex-col selection:bg-black selection:text-white">
 
-    <!-- Sticky Frosted-Glass Dark Navigation Bar -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-[#161617]/80 backdrop-blur-md border-b border-white/10 transition-all duration-300">
-        <nav class="max-w-[1024px] mx-auto px-4 h-11 flex items-center justify-between text-xs font-normal text-gray-300">
-            <!-- Apple Logo -->
-            <a href="#top" class="text-white hover:opacity-80 transition-opacity p-2" aria-label="Apple Bosh sahifa">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
-                    <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.05-7.86-9.18-16.84-12.39-26.95-3.22-10.11-4.82-19.64-4.82-28.59 0-10.78 2.71-19.86 8.14-27.24 5.42-7.38 12.27-11.23 20.54-11.55 4.48 0 9.69 1.32 15.64 3.96 5.95 2.64 9.77 4.02 11.46 4.14 1.35 0 5.56-1.57 12.65-4.71 7.09-3.14 13.06-4.48 17.91-4.03 13.68 1.11 23.95 6.49 30.82 16.14-12.22 7.42-18.21 17.65-17.97 30.69.23 10.22 4.07 18.72 11.51 25.51 5.05 4.61 11.16 7.57 18.33 8.88-1.45 4.42-3.13 8.69-5.04 12.82zM119.22 31.94c0 8.07-2.95 15.61-8.84 22.62-7.11 8.32-15.72 13.13-25.07 12.37-.15-.97-.23-2.01-.23-3.12 0-7.75 3.29-16.03 9.15-22.71 2.91-3.36 6.61-6.15 11.1-8.38 4.48-2.22 8.73-3.45 12.74-3.68.1 1.01.15 1.97.15 2.9z"/>
-                </svg>
-            </a>
+  <!-- TOAST / BILDIRISHNOMA (ALERT O'RNIGA) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
 
-            <!-- Desktop Menu Links -->
-            <div class="hidden md:flex items-center space-x-7">
-                <a href="#store" class="hover:text-white transition-colors">Doʻkon</a>
-                <a href="#mac" class="hover:text-white transition-colors">Mac</a>
-                <a href="#ipad" class="hover:text-white transition-colors">iPad</a>
-                <a href="#iphone" class="hover:text-white transition-colors">iPhone</a>
-                <a href="#watch" class="hover:text-white transition-colors">Watch</a>
-                <a href="#airpods" class="hover:text-white transition-colors">AirPods</a>
-                <a href="#support" class="hover:text-white transition-colors">Qoʻllab-quvvatlash</a>
-            </div>
+  <!-- KIRISH EKRANI (LOGIN SCREEN) -->
+  <section id="login-screen" class="min-h-screen flex flex-col justify-between p-6 max-w-md mx-auto w-full">
+    <div class="pt-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-black text-xs font-mono uppercase tracking-widest">
+        <span class="w-2 h-2 rounded-full bg-black inline-block"></span>
+        IELTS 8.0+ HAMKORLIK TIZIMI
+      </div>
+      <h1 class="text-4xl font-black tracking-tight mt-5 leading-none">
+        GANIYEV &<br/>RAKHIMOV
+      </h1>
+      <p class="text-mono-600 text-sm mt-3 leading-relaxed">
+        Ikki kishilik yopiq IELTS tayyorgarlik studiyasi. Vazifalar, kunlik reyting, C1/C2 lug'at va o'zaro Band tahlili real vaqt rejimida sinxronlanadi.
+      </p>
+    </div>
 
-            <!-- Action Icons -->
-            <div class="flex items-center space-x-3">
-                <!-- Search Button -->
-                <button onclick="toggleSearch()" class="hover:text-white transition-colors p-2" aria-label="Qidiruv">
-                    <svg class="w-4 h-4 stroke-current" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
-                    </svg>
-                </button>
-                <!-- Bag Button -->
-                <button onclick="openBagModal()" class="relative hover:text-white transition-colors p-2" aria-label="Xarid savatchasi">
-                    <svg class="w-4 h-4 stroke-current" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path d="M6 7h12l1 13H5L6 7z"></path>
-                        <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
-                    </svg>
-                    <span id="bag-badge" class="hidden absolute top-1 right-1 bg-appleBlue text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">0</span>
-                </button>
-                <!-- Mobile Menu Toggle -->
-                <button onclick="toggleMobileMenu()" class="md:hidden hover:text-white transition-colors p-2" aria-label="Menyu">
-                    <svg class="w-4 h-4 stroke-current" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
-                        <line x1="4" y1="8" x2="20" y2="8"></line>
-                        <line x1="4" y1="16" x2="20" y2="16"></line>
-                    </svg>
-                </button>
-            </div>
-        </nav>
-
-        <!-- Search Dropdown -->
-        <div id="search-bar" class="hidden bg-[#161617] border-t border-white/10 px-4 py-6 transition-all">
-            <div class="max-w-[680px] mx-auto">
-                <div class="flex items-center space-x-3 text-gray-400">
-                    <svg class="w-5 h-5 stroke-current" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
-                    </svg>
-                    <input type="text" id="search-input" onkeyup="filterQuickLinks()" placeholder="apple.com saytidan qidirish" class="w-full bg-transparent text-white text-lg focus:outline-none placeholder-gray-500">
-                    <button onclick="toggleSearch()" class="text-xs text-gray-400 hover:text-white">Bekor qilish</button>
-                </div>
-                <div class="mt-5 pt-4 border-t border-white/10">
-                    <p class="text-[11px] uppercase tracking-wider text-gray-500 mb-2">Tezkor havolalar</p>
-                    <ul id="quick-links" class="space-y-2 text-xs text-gray-300">
-                        <li><a href="#iphone" onclick="toggleSearch()" class="hover:text-appleBlue flex items-center gap-2"><span>→</span> iPhone 16 Pro Max</a></li>
-                        <li><a href="#mac" onclick="toggleSearch()" class="hover:text-appleBlue flex items-center gap-2"><span>→</span> MacBook Pro M4</a></li>
-                        <li><a href="#watch" onclick="toggleSearch()" class="hover:text-appleBlue flex items-center gap-2"><span>→</span> Apple Watch Series 10</a></li>
-                        <li><a href="#ipad" onclick="toggleSearch()" class="hover:text-appleBlue flex items-center gap-2"><span>→</span> iPad Pro Ultra Retina XDR</a></li>
-                    </ul>
-                </div>
-            </div>
+    <div class="my-auto py-8">
+      <div class="border-2 border-black rounded-2xl p-6 bg-white shadow-[6px_6px_0px_0px_#000000]">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-mono-500">Akkauntga kirish</span>
+          <span id="sync-badge-login" class="text-[11px] font-mono px-2 py-0.5 rounded bg-mono-100 text-mono-700 border border-mono-300">
+            Ulanmoqda...
+          </span>
         </div>
 
-        <!-- Mobile Menu Overlay -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#161617] text-white px-8 py-6 space-y-4 text-xl font-semibold border-t border-white/10">
-            <a href="#store" onclick="toggleMobileMenu()" class="block hover:text-gray-300">Doʻkon</a>
-            <a href="#mac" onclick="toggleMobileMenu()" class="block hover:text-gray-300">Mac</a>
-            <a href="#ipad" onclick="toggleMobileMenu()" class="block hover:text-gray-300">iPad</a>
-            <a href="#iphone" onclick="toggleMobileMenu()" class="block hover:text-gray-300">iPhone</a>
-            <a href="#watch" onclick="toggleMobileMenu()" class="block hover:text-gray-300">Watch</a>
-            <a href="#airpods" onclick="toggleMobileMenu()" class="block hover:text-gray-300">AirPods</a>
-            <a href="#support" onclick="toggleMobileMenu()" class="block hover:text-gray-300">Qoʻllab-quvvatlash</a>
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="access-code" class="block text-xs font-bold uppercase tracking-wider mb-2">
+              Maxsus kirish kodini kiriting
+            </label>
+            <input
+              type="text"
+              id="access-code"
+              autocomplete="off"
+              autocapitalize="none"
+              placeholder="ganiyev yoki rakhimov"
+              class="w-full px-4 py-3.5 rounded-xl border-2 border-mono-300 focus:border-black focus:outline-none text-base font-mono tracking-wide bg-mono-50 focus:bg-white transition-colors"
+              required
+            />
+          </div>
+
+          <p id="login-error" class="hidden text-xs font-semibold bg-mono-900 text-white px-3 py-2 rounded-lg">
+            Kod noto'g'ri. Faqat "ganiyev" yoki "rakhimov" kodlaridan foydalaning.
+          </p>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-5 bg-black text-white font-bold text-sm uppercase tracking-wider rounded-xl hover:bg-mono-800 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Tizimga kirish</span>
+            <span class="font-mono">→</span>
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-mono-200">
+          <p class="text-[11px] text-mono-500 mb-2 font-medium">Tezkor tanlash (ikki telefon uchun alohida):</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="quickFillLogin('ganiyev')" class="py-2 px-3 rounded-lg border border-mono-300 hover:border-black text-xs font-mono font-semibold text-left flex items-center justify-between transition-colors cursor-pointer">
+              <span>ganiyev</span>
+              <span class="text-mono-400">↗</span>
+            </button>
+            <button type="button" onclick="quickFillLogin('rakhimov')" class="py-2 px-3 rounded-lg border border-mono-300 hover:border-black text-xs font-mono font-semibold text-left flex items-center justify-between transition-colors cursor-pointer">
+              <span>rakhimov</span>
+              <span class="text-mono-400">↗</span>
+            </button>
+          </div>
         </div>
+      </div>
+    </div>
+
+    <div class="pb-4 text-center text-[11px] font-mono text-mono-400">
+      MONOCHROME EDITION • REAL-TIME CLOUD SYNC
+    </div>
+  </section>
+
+  <!-- ASOSIY ILOVA (MAIN APP) -->
+  <div id="app-shell" class="hidden flex-col min-h-screen max-w-2xl mx-auto w-full pb-24">
+
+    <!-- YUQORI STICKY HEADER -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-mono-200 px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div id="user-avatar" class="w-9 h-9 rounded-xl bg-black text-white font-black text-sm flex items-center justify-center shrink-0">
+            G
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h2 id="header-username" class="font-extrabold text-sm tracking-tight uppercase">GANIYEV</h2>
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-mono-100 border border-mono-300 text-mono-700">SIZ</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] text-mono-500 font-mono">
+              <span id="live-dot" class="w-1.5 h-1.5 rounded-full bg-black inline-block"></span>
+              <span id="sync-status-text">Jonli sinxron</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Yulduzchalar hisoblagichi -->
+          <div class="px-3 py-1.5 rounded-xl bg-mono-100 border border-mono-300 flex items-center gap-2">
+            <div class="text-right">
+              <div class="text-[10px] font-mono uppercase text-mono-500 leading-none">Bugun / Jami</div>
+              <div class="text-xs font-black font-mono mt-0.5">
+                <span id="header-today-stars">0</span>★ <span class="text-mono-400">/</span> <span id="header-total-stars">0</span>★
+              </div>
+            </div>
+          </div>
+
+          <button
+            onclick="logoutUser()"
+            title="Akkauntni almashtirish"
+            class="p-2.5 rounded-xl border border-mono-300 hover:border-black hover:bg-mono-100 transition-colors cursor-pointer"
+            aria-label="Chiqish"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <!-- Announcement Ribbon -->
-    <div id="top" class="pt-11 bg-[#1d1d1f] text-gray-200 text-xs text-center py-3 px-4 border-b border-white/10">
-        <p>Yangi iPhone 16 Pro va MacBook Pro modellarini rasmiy kafolat bilan xarid qiling. <button onclick="openProductModal('iphone16pro')" class="text-appleBlue hover:underline ml-1">Sotib olish &gt;</button></p>
-    </div>
+    <!-- ASOSIY KONTENT MAYDONI -->
+    <main class="flex-1 px-4 pt-4 space-y-5">
 
-    <main class="space-y-3 bg-white">
+      <!-- 1-BO'LIM: ASOSIY (DASHBOARD: JADVAL + KUNLIK REYTING) -->
+      <section id="tab-dashboard" class="tab-panel space-y-5">
 
-        <!-- HERO 1: iPhone 16 Pro (Dark High-Contrast Theme) -->
-        <section id="iphone" class="relative bg-black text-white min-h-[620px] md:min-h-[690px] flex flex-col items-center justify-between pt-12 md:pt-16 px-4 overflow-hidden">
-            <div class="text-center z-10 max-w-2xl mx-auto">
-                <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight">iPhone 16 Pro</h1>
-                <p class="mt-2 text-lg sm:text-2xl font-normal text-gray-200">Salom, Apple Intelligence.</p>
-                <p class="mt-1 text-sm text-appleTextGray">Titan korpus. A18 Pro chipi. 4K 120 kadr/soniya Dolby Vision.</p>
-                
-                <!-- Pill-shaped CTA Buttons -->
-                <div class="mt-6 flex items-center justify-center gap-4">
-                    <button onclick="openDetailsModal('iphone16pro')" class="bg-appleBlue hover:bg-appleBlueHover text-white text-sm sm:text-base font-normal px-6 py-2.5 rounded-full transition-all">
-                        Batafsil
-                    </button>
-                    <button onclick="openProductModal('iphone16pro')" class="border border-appleBlue text-appleBlue hover:bg-appleBlue hover:text-white text-sm sm:text-base font-normal px-6 py-2.5 rounded-full transition-all">
-                        Sotib olish
-                    </button>
-                </div>
+        <!-- Bugungi Kun & Avtomatik Dars Jadvali Kartasi -->
+        <div class="border-2 border-black rounded-2xl p-4 sm:p-5 bg-black text-white shadow-[4px_4px_0px_0px_#A1A1AA]">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full bg-mono-800 text-mono-200 border border-mono-700">
+              BUGUNGI DARS REJASI
+            </span>
+            <span id="today-date-label" class="text-xs font-mono text-mono-300">
+              ---
+            </span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 id="today-day-uz" class="text-2xl sm:text-3xl font-black tracking-tight uppercase">
+              ---
+            </h3>
+            <span id="today-mode-tag" class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-white text-black font-bold">
+              FAOL KUN
+            </span>
+          </div>
+
+          <p id="today-focus-title" class="text-base sm:text-lg font-semibold text-mono-100 mt-2 leading-snug">
+            Yuklanmoqda...
+          </p>
+          <p id="today-focus-desc" class="text-xs text-mono-400 mt-1.5 leading-relaxed">
+            ---
+          </p>
+
+          <!-- Haftalik 7 kunlik ixcham jadval ko'rinishi -->
+          <div class="mt-4 pt-4 border-t border-mono-800">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-mono uppercase text-mono-400">Haftalik avtomatik jadval</span>
+              <button type="button" onclick="toggleFullSchedule()" id="schedule-toggle-btn" class="text-[11px] font-mono underline text-mono-300 hover:text-white cursor-pointer">
+                To'liq jadval ↓
+              </button>
             </div>
+            <div id="week-pills" class="grid grid-cols-7 gap-1.5"></div>
+            <div id="full-schedule-list" class="hidden mt-3 space-y-1.5 text-xs"></div>
+          </div>
+        </div>
 
-            <!-- Sleek Vector & Gradient iPhone 16 Pro Visual Representation -->
-            <div class="relative w-full max-w-[780px] mt-8 flex justify-center items-end">
-                <!-- Ambient Titanium Glow -->
-                <div class="absolute bottom-0 w-3/4 h-48 bg-gradient-to-t from-amber-500/25 via-stone-400/10 to-transparent blur-3xl rounded-full"></div>
-                
-                <!-- Realistic Horizontal/Angled Device Mockup -->
-                <div class="relative w-[310px] sm:w-[460px] md:w-[560px] h-[250px] sm:h-[310px] rounded-t-[44px] border-t-[6px] border-x-[6px] border-[#bfa68f] bg-gradient-to-b from-[#1a1817] via-[#0d0c0c] to-black shadow-2xl p-3 flex flex-col items-center overflow-hidden">
-                    <!-- Dynamic Island -->
-                    <div class="w-24 sm:w-32 h-6 sm:h-7 bg-black rounded-full mt-1 border border-white/10 flex items-center justify-between px-3">
-                        <div class="w-2.5 h-2.5 rounded-full bg-indigo-950 border border-indigo-400/30"></div>
-                        <div class="w-1.5 h-1.5 rounded-full bg-emerald-400/80 animate-pulse"></div>
-                    </div>
-                    <!-- Screen Abstract Wallpaper -->
-                    <div class="w-full h-full mt-3 rounded-t-[30px] bg-gradient-to-tr from-black via-[#2c1f18] to-[#c79d79]/40 relative flex items-center justify-center overflow-hidden">
-                        <div class="w-56 h-56 rounded-full bg-gradient-to-tr from-amber-600/40 via-orange-300/30 to-transparent blur-xl"></div>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center">
-                            <span class="text-xs uppercase tracking-[0.25em] text-amber-200/70 font-medium">Desert Titanium</span>
-                            <span class="text-2xl sm:text-3xl font-semibold bg-gradient-to-r from-amber-100 via-white to-amber-200 bg-clip-text text-transparent mt-1">Pro. Kuchliroq.</span>
-                        </div>
-                    </div>
-                </div>
+        <!-- HAR KUNI O'ZGARADIGAN 1-O'RIN VA 2-O'RIN REYTINGI (LEADERBOARD) -->
+        <div class="border border-mono-300 rounded-2xl p-4 sm:p-5 bg-white">
+          <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center gap-2">
+              <span class="text-base font-black">★</span>
+              <h3 class="font-extrabold text-base tracking-tight uppercase">Kunlik Reyting (Leaderboard)</h3>
             </div>
-        </section>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-mono-100 border border-mono-300 text-mono-700">
+              HAR KUNI YANGILANADI
+            </span>
+          </div>
+          <p class="text-xs text-mono-500 mb-4">
+            Bugungi bajarilgan vazifalar va qo'shilgan C1/C2 so'zlarga ko'ra 1-o'rin va 2-o'rin avtomatik belgilanadi.
+          </p>
 
-        <!-- HERO 2: iPhone 16 (Light / Vibrant Gradient Theme) -->
-        <section class="relative bg-gradient-to-b from-[#eef3ff] via-[#f7f9ff] to-[#f5f5f7] text-appleTextDark min-h-[580px] md:min-h-[650px] flex flex-col items-center justify-between pt-12 md:pt-16 px-4 overflow-hidden">
-            <div class="text-center z-10 max-w-2xl mx-auto">
-                <h2 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight">iPhone 16</h2>
-                <p class="mt-2 text-lg sm:text-2xl font-normal text-appleTextDark">Yorqin ranglar. Yangi Kamera Boshqaruvi.</p>
-                <p class="mt-1 text-sm text-appleTextGray">A18 chipi bilan mislsiz tezlik va avtonomlik.</p>
-                
-                <div class="mt-6 flex items-center justify-center gap-4">
-                    <button onclick="openDetailsModal('iphone16')" class="bg-appleBlue hover:bg-appleBlueHover text-white text-sm sm:text-base font-normal px-6 py-2.5 rounded-full transition-all">
-                        Batafsil
-                    </button>
-                    <button onclick="openProductModal('iphone16')" class="border border-appleBlue text-appleBlue hover:bg-appleBlue hover:text-white text-sm sm:text-base font-normal px-6 py-2.5 rounded-full transition-all">
-                        Sotib olish
-                    </button>
-                </div>
+          <div id="leaderboard-container" class="space-y-3">
+            <!-- Dinamik to'ldiriladi -->
+          </div>
+
+          <!-- O'zaro taqqoslash progress bar -->
+          <div class="mt-4 pt-3 border-t border-mono-200">
+            <div class="flex justify-between text-[11px] font-mono text-mono-600 mb-1.5">
+              <span>GANIYEV (<span id="bar-ganiyev-stars">0</span>★)</span>
+              <span>BUGUNGI FAOLLIK NISBATI</span>
+              <span>RAKHIMOV (<span id="bar-rakhimov-stars">0</span>★)</span>
             </div>
-
-            <!-- Multi-color Devices Showcase -->
-            <div class="relative w-full max-w-[760px] mt-8 flex justify-center items-end gap-3 sm:gap-5 px-2">
-                <!-- Ultramarine -->
-                <div class="w-24 sm:w-36 h-48 sm:h-64 rounded-t-[28px] bg-gradient-to-b from-[#4f6ef7] to-[#2e48c9] border-t-4 border-x-4 border-[#7a93ff] shadow-xl p-3 flex flex-col justify-between transform translate-y-4">
-                    <div class="w-8 sm:w-10 h-16 sm:h-20 bg-[#3a56d4] rounded-2xl border border-white/20 p-1.5 flex flex-col justify-between items-center shadow-inner">
-                        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-slate-900 border-2 border-indigo-300"></div>
-                        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-slate-900 border-2 border-indigo-300"></div>
-                    </div>
-                    <span class="text-[10px] text-white/80 font-medium text-center pb-2">Ultramarin</span>
-                </div>
-                <!-- Teal (Center Hero) -->
-                <div class="w-28 sm:w-40 h-56 sm:h-72 rounded-t-[32px] bg-gradient-to-b from-[#6ab8b5] to-[#3f8f8c] border-t-4 border-x-4 border-[#95d6d3] shadow-2xl p-3.5 flex flex-col justify-between z-10">
-                    <div class="w-9 sm:w-11 h-18 sm:h-24 bg-[#539e9b] rounded-2xl border border-white/30 p-1.5 flex flex-col justify-between items-center shadow-inner">
-                        <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-900 border-2 border-teal-200"></div>
-                        <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-slate-900 border-2 border-teal-200"></div>
-                    </div>
-                    <span class="text-xs text-white font-medium text-center pb-2">Firuzarang</span>
-                </div>
-                <!-- Pink -->
-                <div class="w-24 sm:w-36 h-48 sm:h-64 rounded-t-[28px] bg-gradient-to-b from-[#f49ac2] to-[#d96b9c] border-t-4 border-x-4 border-[#ffb8d7] shadow-xl p-3 flex flex-col justify-between transform translate-y-4">
-                    <div class="w-8 sm:w-10 h-16 sm:h-20 bg-[#e37eab] rounded-2xl border border-white/25 p-1.5 flex flex-col justify-between items-center shadow-inner">
-                        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-slate-900 border-2 border-pink-200"></div>
-                        <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-slate-900 border-2 border-pink-200"></div>
-                    </div>
-                    <span class="text-[10px] text-white/80 font-medium text-center pb-2">Pushti</span>
-                </div>
+            <div class="w-full h-2.5 bg-mono-200 rounded-full overflow-hidden flex">
+              <div id="activity-bar-ganiyev" class="bg-black h-full transition-all duration-500" style="width: 50%"></div>
+              <div id="activity-bar-rakhimov" class="bg-mono-400 h-full transition-all duration-500" style="width: 50%"></div>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <!-- HERO 3: MacBook Pro M4 (Space Black Sleek Showcase) -->
-        <section id="mac" class="relative bg-[#09090b] text-white min-h-[580px] md:min-h-[650px] flex flex-col items-center justify-between pt-12 md:pt-16 pb-12 px-4 overflow-hidden">
-            <div class="text-center z-10 max-w-2xl mx-auto">
-                <h2 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight">MacBook Pro</h2>
-                <p class="mt-2 text-lg sm:text-2xl font-normal text-gray-200">M4, M4 Pro va M4 Max chiplari bilan. Cheksiz quvvat.</p>
-                <p class="mt-1 text-sm text-appleTextGray">24 soatgacha batareya quvvati. Liquid Retina XDR displey.</p>
-
-                <div class="mt-6 flex items-center justify-center gap-4">
-                    <button onclick="openDetailsModal('macbookpro')" class="bg-appleBlue hover:bg-appleBlueHover text-white text-sm sm:text-base font-normal px-6 py-2.5 rounded-full transition-all">
-                        Batafsil
-                    </button>
-                    <button onclick="openProductModal('macbookpro')" class="border border-appleBlue text-appleBlue hover:bg-appleBlue hover:text-white text-sm sm:text-base font-normal px-6 py-2.5 rounded-full transition-all">
-                        Sotib olish
-                    </button>
-                </div>
+        <!-- Tezkor Statistika va Sherik Holati -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="border border-mono-300 rounded-2xl p-4 bg-mono-50">
+            <div class="text-[11px] font-mono uppercase text-mono-500">Homework Jarayoni</div>
+            <div class="text-2xl font-black mt-1 font-mono">
+              <span id="dash-hw-done">0</span><span class="text-mono-400 text-base">/<span id="dash-hw-total">0</span></span>
             </div>
+            <p class="text-[11px] text-mono-600 mt-1">Siz bajargan vazifalar</p>
+          </div>
+          <div class="border border-mono-300 rounded-2xl p-4 bg-mono-50">
+            <div class="text-[11px] font-mono uppercase text-mono-500">C1/C2 Lug'at Banki</div>
+            <div class="text-2xl font-black mt-1 font-mono" id="dash-vocab-count">0</div>
+            <p class="text-[11px] text-mono-600 mt-1">Umumiy akademik so'zlar</p>
+          </div>
+        </div>
 
-            <!-- MacBook Pro Illustration -->
-            <div class="relative w-full max-w-[740px] mt-10 flex flex-col items-center">
-                <!-- Screen Lid -->
-                <div class="w-[88%] sm:w-[76%] aspect-[16/10] bg-black rounded-t-2xl border-[3px] border-zinc-700 p-2 sm:p-3 shadow-[0_0_80px_rgba(59,130,246,0.25)] relative overflow-hidden">
-                    <!-- Notch -->
-                    <div class="w-16 h-2.5 bg-black mx-auto rounded-b-md relative z-20"></div>
-                    <!-- M4 Wallpaper Wave -->
-                    <div class="absolute inset-0 bg-gradient-to-br from-black via-slate-900 to-blue-950 flex items-center justify-center">
-                        <div class="w-72 h-40 bg-gradient-to-r from-cyan-500/30 via-blue-600/40 to-purple-600/30 blur-2xl rounded-full transform -rotate-12"></div>
-                        <span class="relative z-10 text-xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-blue-200 to-cyan-300 bg-clip-text text-transparent">M4 Max</span>
-                    </div>
-                </div>
-                <!-- Aluminum Base -->
-                <div class="w-[96%] sm:w-[86%] h-3 sm:h-4 bg-gradient-to-r from-zinc-700 via-zinc-500 to-zinc-700 rounded-b-xl shadow-2xl flex justify-center">
-                    <div class="w-20 h-1 bg-zinc-800 rounded-b-md"></div>
-                </div>
+      </section>
+
+      <!-- 2-BO'LIM: HOMEWORK & IELTS MATERIALLAR (PITICHKA TIZIMI) -->
+      <section id="tab-homework" class="tab-panel hidden space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-black tracking-tight uppercase">IELTS Homework</h3>
+            <p class="text-xs text-mono-600 mt-0.5">
+              Vazifani o'qing, bajaring va pitichka (✓) bosing. Har bir vazifa uchun <span class="font-bold text-black">+2★</span> beriladi.
+            </p>
+          </div>
+          <button
+            onclick="openCustomTaskModal()"
+            class="shrink-0 px-3 py-2 rounded-xl bg-black text-white text-xs font-bold uppercase tracking-wider hover:bg-mono-800 transition-colors cursor-pointer"
+          >
+            + Vazifa
+          </button>
+        </div>
+
+        <!-- Bo'lim filtrlari -->
+        <div class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          <button onclick="setHwFilter('ALL')" data-hw-filter="ALL" class="hw-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-black bg-black text-white cursor-pointer shrink-0">
+            Barchasi
+          </button>
+          <button onclick="setHwFilter('Reading')" data-hw-filter="Reading" class="hw-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-mono-300 bg-white text-mono-700 hover:border-black cursor-pointer shrink-0">
+            Reading
+          </button>
+          <button onclick="setHwFilter('Listening')" data-hw-filter="Listening" class="hw-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-mono-300 bg-white text-mono-700 hover:border-black cursor-pointer shrink-0">
+            Listening
+          </button>
+          <button onclick="setHwFilter('Speaking')" data-hw-filter="Speaking" class="hw-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-mono-300 bg-white text-mono-700 hover:border-black cursor-pointer shrink-0">
+            Speaking 1-2-3
+          </button>
+          <button onclick="setHwFilter('Writing')" data-hw-filter="Writing" class="hw-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-mono-300 bg-white text-mono-700 hover:border-black cursor-pointer shrink-0">
+            Writing 1 & 2
+          </button>
+        </div>
+
+        <!-- Vazifalar ro'yxati -->
+        <div id="homework-list" class="space-y-3">
+          <!-- Dinamik to'ldiriladi -->
+        </div>
+      </section>
+
+      <!-- 3-BO'LIM: C1/C2 LUG'AT BANKI -->
+      <section id="tab-vocab" class="tab-panel hidden space-y-4">
+        <div>
+          <h3 class="text-xl font-black tracking-tight uppercase">C1 / C2 Lug'at Banki</h3>
+          <p class="text-xs text-mono-600 mt-0.5">
+            Yangi C1/C2 darajadagi akademik so'z yoki ibora qo'shing va <span class="font-bold text-black">+1★</span> yulduzcha oling.
+          </p>
+        </div>
+
+        <!-- Yangi so'z qo'shish formasi -->
+        <form id="vocab-form" class="border border-mono-300 rounded-2xl p-4 bg-mono-50 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-mono-600 mb-1">So'z yoki Collocation (EN)</label>
+              <input
+                type="text"
+                id="vocab-word"
+                placeholder="Masalan: Ubiquitous"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-mono-300 bg-white focus:border-black focus:outline-none text-sm font-semibold"
+              />
             </div>
-        </section>
-
-        <!-- 2x2 GRID OF SECONDARY PRODUCT SHOWCASE CARDS -->
-        <section id="store" class="grid grid-cols-1 md:grid-cols-2 gap-3 px-0 md:px-3">
-
-            <!-- CARD 1: Apple Watch Series 10 -->
-            <div id="watch" class="bg-appleGray text-appleTextDark min-h-[520px] flex flex-col items-center justify-between pt-11 px-6 text-center overflow-hidden">
-                <div>
-                    <div class="flex items-center justify-center gap-1.5">
-                        <svg class="w-6 h-6 fill-current" viewBox="0 0 170 170">
-                            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.05-7.86-9.18-16.84-12.39-26.95-3.22-10.11-4.82-19.64-4.82-28.59 0-10.78 2.71-19.86 8.14-27.24 5.42-7.38 12.27-11.23 20.54-11.55 4.48 0 9.69 1.32 15.64 3.96 5.95 2.64 9.77 4.02 11.46 4.14 1.35 0 5.56-1.57 12.65-4.71 7.09-3.14 13.06-4.48 17.91-4.03 13.68 1.11 23.95 6.49 30.82 16.14-12.22 7.42-18.21 17.65-17.97 30.69.23 10.22 4.07 18.72 11.51 25.51 5.05 4.61 11.16 7.57 18.33 8.88-1.45 4.42-3.13 8.69-5.04 12.82zM119.22 31.94c0 8.07-2.95 15.61-8.84 22.62-7.11 8.32-15.72 13.13-25.07 12.37-.15-.97-.23-2.01-.23-3.12 0-7.75 3.29-16.03 9.15-22.71 2.91-3.36 6.61-6.15 11.1-8.38 4.48-2.22 8.73-3.45 12.74-3.68.1 1.01.15 1.97.15 2.9z"/>
-                        </svg>
-                        <h3 class="text-3xl font-bold tracking-tight">WATCH</h3>
-                    </div>
-                    <p class="text-xs font-bold tracking-[0.2em] text-appleTextDark uppercase mt-0.5">SERIES 10</p>
-                    <p class="mt-2 text-lg text-appleTextDark">Yupqaroq. Kattaroq displey.</p>
-                    <div class="mt-4 flex items-center justify-center gap-3">
-                        <button onclick="openDetailsModal('watch10')" class="bg-appleBlue hover:bg-appleBlueHover text-white text-xs sm:text-sm px-5 py-2 rounded-full transition-all">Batafsil</button>
-                        <button onclick="openProductModal('watch10')" class="border border-appleBlue text-appleBlue hover:bg-appleBlue hover:text-white text-xs sm:text-sm px-5 py-2 rounded-full transition-all">Sotib olish</button>
-                    </div>
-                </div>
-
-                <!-- Apple Watch Visual -->
-                <div class="my-8 flex flex-col items-center">
-                    <div class="w-24 h-12 bg-zinc-800 rounded-t-2xl"></div>
-                    <div class="w-40 h-48 bg-black rounded-[38px] border-[5px] border-zinc-400 shadow-2xl p-3 flex flex-col items-center justify-center relative">
-                        <!-- Digital Crown -->
-                        <div class="absolute -right-2.5 top-10 w-1.5 h-8 bg-zinc-400 rounded-r"></div>
-                        <!-- Watch Face -->
-                        <div class="w-full h-full rounded-[28px] bg-gradient-to-tr from-black via-slate-900 to-orange-500/30 flex flex-col items-center justify-center border border-white/10">
-                            <span class="text-2xl font-light text-white tracking-wider">10:09</span>
-                            <div class="mt-2 flex gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-lime-400"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="w-24 h-12 bg-zinc-800 rounded-b-2xl"></div>
-                </div>
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-mono-600 mb-1">Daraja & Ma'nosi (UZ/EN)</label>
+              <input
+                type="text"
+                id="vocab-meaning"
+                placeholder="[C1] Hamma joyda mavjud, keng tarqalgan"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-mono-300 bg-white focus:border-black focus:outline-none text-sm"
+              />
             </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono uppercase text-mono-600 mb-1">IELTS Kontekstida Misol (Example Sentence)</label>
+            <input
+              type="text"
+              id="vocab-example"
+              placeholder="Smartphones have become ubiquitous in modern urban societies."
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-mono-300 bg-white focus:border-black focus:outline-none text-sm"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 bg-black text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-mono-800 transition-colors cursor-pointer"
+          >
+            Lug'atga qo'shish (+1★)
+          </button>
+        </form>
 
-            <!-- CARD 2: iPad Pro -->
-            <div id="ipad" class="bg-black text-white min-h-[520px] flex flex-col items-center justify-between pt-11 px-6 text-center overflow-hidden">
-                <div>
-                    <h3 class="text-3xl sm:text-4xl font-semibold tracking-tight">iPad Pro</h3>
-                    <p class="mt-2 text-lg text-gray-200">Aql bovar qilmas darajada yupqa. M4 kuchi.</p>
-                    <div class="mt-4 flex items-center justify-center gap-3">
-                        <button onclick="openDetailsModal('ipadpro')" class="bg-appleBlue hover:bg-appleBlueHover text-white text-xs sm:text-sm px-5 py-2 rounded-full transition-all">Batafsil</button>
-                        <button onclick="openProductModal('ipadpro')" class="border border-appleBlue text-appleBlue hover:bg-appleBlue hover:text-white text-xs sm:text-sm px-5 py-2 rounded-full transition-all">Sotib olish</button>
-                    </div>
-                </div>
+        <!-- Qidiruv -->
+        <div class="relative">
+          <input
+            type="text"
+            id="vocab-search"
+            oninput="renderVocabList()"
+            placeholder="So'z yoki ma'no bo'yicha qidirish..."
+            class="w-full px-4 py-2.5 rounded-xl border border-mono-300 focus:border-black focus:outline-none text-sm bg-white"
+          />
+        </div>
 
-                <!-- Ultra-Thin iPad Pro Visual -->
-                <div class="mt-8 w-full max-w-[380px] h-64 bg-zinc-900 rounded-t-3xl border-t-4 border-x-4 border-zinc-600 p-2.5 shadow-[0_0_60px_rgba(168,85,247,0.25)] overflow-hidden">
-                    <div class="w-full h-full rounded-t-2xl bg-gradient-to-tr from-indigo-950 via-purple-900/60 to-amber-500/40 flex flex-col items-center justify-center p-4">
-                        <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-fuchsia-500 via-indigo-400 to-cyan-300 blur-md opacity-80"></div>
-                        <span class="relative -mt-16 text-lg font-medium text-white tracking-wide">Ultra Retina XDR</span>
-                    </div>
-                </div>
+        <!-- So'zlar ro'yxati -->
+        <div id="vocab-list" class="space-y-2.5">
+          <!-- Dinamik to'ldiriladi -->
+        </div>
+      </section>
+
+      <!-- 4-BO'LIM: SPEAKING & WRITING BAND BALL VA O'ZARO TAHLIL -->
+      <section id="tab-review" class="tab-panel hidden space-y-4">
+        <div>
+          <h3 class="text-xl font-black tracking-tight uppercase">Band Ball & O'zaro Tahlil</h3>
+          <p class="text-xs text-mono-600 mt-0.5">
+            Essay yoki Speaking javobingizni joylang. Sherigingiz unga taxminiy IELTS Band ball va batafsil tahlil yozadi.
+          </p>
+        </div>
+
+        <!-- Yangi ish yuborish formasi -->
+        <form id="submission-form" class="border border-mono-300 rounded-2xl p-4 bg-mono-50 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider">Yangi javob joylash</span>
+            <span class="text-[11px] font-mono text-mono-500">Yuborish: +1★</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-mono-600 mb-1">Bo'lim</label>
+              <select id="sub-skill" class="w-full px-3 py-2.5 rounded-xl border border-mono-300 bg-white focus:border-black focus:outline-none text-sm font-semibold">
+                <option value="Writing Task 2">Writing Task 2</option>
+                <option value="Writing Task 1">Writing Task 1</option>
+                <option value="Speaking Part 2">Speaking Part 2</option>
+                <option value="Speaking Part 3">Speaking Part 3</option>
+              </select>
             </div>
-
-            <!-- CARD 3: AirPods 4 -->
-            <div id="airpods" class="bg-appleGray text-appleTextDark min-h-[520px] flex flex-col items-center justify-between pt-11 px-6 text-center overflow-hidden">
-                <div>
-                    <h3 class="text-3xl sm:text-4xl font-semibold tracking-tight">AirPods 4</h3>
-                    <p class="mt-2 text-lg text-appleTextDark">Afsonaviy ovoz. Endi faol shovqinni<br class="hidden sm:inline"> kamaytirish funksiyasi bilan.</p>
-                    <div class="mt-4 flex items-center justify-center gap-3">
-                        <button onclick="openDetailsModal('airpods4')" class="bg-appleBlue hover:bg-appleBlueHover text-white text-xs sm:text-sm px-5 py-2 rounded-full transition-all">Batafsil</button>
-                        <button onclick="openProductModal('airpods4')" class="border border-appleBlue text-appleBlue hover:bg-appleBlue hover:text-white text-xs sm:text-sm px-5 py-2 rounded-full transition-all">Sotib olish</button>
-                    </div>
-                </div>
-
-                <!-- AirPods Case & Buds Visual -->
-                <div class="my-10 flex items-center justify-center gap-6">
-                    <!-- Left Bud -->
-                    <div class="flex flex-col items-center transform -rotate-12">
-                        <div class="w-10 h-9 bg-white rounded-full shadow-lg border border-gray-200 flex items-center justify-center">
-                            <div class="w-3 h-4 bg-zinc-800 rounded-full"></div>
-                        </div>
-                        <div class="w-3 h-14 bg-gradient-to-b from-white to-gray-200 rounded-b-full shadow -mt-1"></div>
-                    </div>
-                    <!-- Charging Case -->
-                    <div class="w-32 h-32 bg-gradient-to-b from-white to-gray-100 rounded-[32px] shadow-2xl border border-gray-200 flex flex-col items-center justify-center relative">
-                        <div class="w-full h-[1px] bg-gray-300 absolute top-10"></div>
-                        <div class="w-2 h-2 rounded-full bg-emerald-500 mt-4 shadow-[0_0_8px_#10b981]"></div>
-                    </div>
-                    <!-- Right Bud -->
-                    <div class="flex flex-col items-center transform rotate-12">
-                        <div class="w-10 h-9 bg-white rounded-full shadow-lg border border-gray-200 flex items-center justify-center">
-                            <div class="w-3 h-4 bg-zinc-800 rounded-full"></div>
-                        </div>
-                        <div class="w-3 h-14 bg-gradient-to-b from-white to-gray-200 rounded-b-full shadow -mt-1"></div>
-                    </div>
-                </div>
+            <div>
+              <label class="block text-[11px] font-mono uppercase text-mono-600 mb-1">Mavzu (Topic)</label>
+              <input
+                type="text"
+                id="sub-topic"
+                placeholder="Masalan: Remote work vs Office"
+                required
+                class="w-full px-3 py-2.5 rounded-xl border border-mono-300 bg-white focus:border-black focus:outline-none text-sm"
+              />
             </div>
+          </div>
 
-            <!-- CARD 4: Apple Trade In -->
-            <div class="bg-[#fbfbfd] text-appleTextDark min-h-[520px] flex flex-col items-center justify-between pt-11 px-6 text-center border border-gray-100 overflow-hidden">
-                <div>
-                    <div class="flex items-center justify-center gap-1.5">
-                        <svg class="w-6 h-6 fill-current" viewBox="0 0 170 170">
-                            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.05-7.86-9.18-16.84-12.39-26.95-3.22-10.11-4.82-19.64-4.82-28.59 0-10.78 2.71-19.86 8.14-27.24 5.42-7.38 12.27-11.23 20.54-11.55 4.48 0 9.69 1.32 15.64 3.96 5.95 2.64 9.77 4.02 11.46 4.14 1.35 0 5.56-1.57 12.65-4.71 7.09-3.14 13.06-4.48 17.91-4.03 13.68 1.11 23.95 6.49 30.82 16.14-12.22 7.42-18.21 17.65-17.97 30.69.23 10.22 4.07 18.72 11.51 25.51 5.05 4.61 11.16 7.57 18.33 8.88-1.45 4.42-3.13 8.69-5.04 12.82zM119.22 31.94c0 8.07-2.95 15.61-8.84 22.62-7.11 8.32-15.72 13.13-25.07 12.37-.15-.97-.23-2.01-.23-3.12 0-7.75 3.29-16.03 9.15-22.71 2.91-3.36 6.61-6.15 11.1-8.38 4.48-2.22 8.73-3.45 12.74-3.68.1 1.01.15 1.97.15 2.9z"/>
-                        </svg>
-                        <h3 class="text-3xl font-semibold tracking-tight">Trade In</h3>
-                    </div>
-                    <p class="mt-2 text-lg text-appleTextDark">Eski iPhone qurilmangizni topshiring va<br class="hidden sm:inline"> yangisiga katta chegirma oling.</p>
-                    <div class="mt-4">
-                        <button onclick="openTradeInModal()" class="bg-appleBlue hover:bg-appleBlueHover text-white text-xs sm:text-sm px-5 py-2 rounded-full transition-all">Qiymatni hisoblash</button>
-                    </div>
-                </div>
+          <div>
+            <label class="block text-[11px] font-mono uppercase text-mono-600 mb-1">Matn yoki Speaking javob matni</label>
+            <textarea
+              id="sub-content"
+              rows="4"
+              placeholder="Essayingizni yoki Speaking javobingizning asosiy g'oyalari / transkriptini shu yerga yozing..."
+              required
+              class="w-full p-3.5 rounded-xl border border-mono-300 bg-white focus:border-black focus:outline-none text-sm leading-relaxed"
+            ></textarea>
+          </div>
 
-                <!-- Trade-In Visual Exchange -->
-                <div class="my-10 flex items-center justify-center gap-4">
-                    <div class="w-24 h-44 rounded-3xl bg-zinc-200 border-2 border-zinc-300 flex items-center justify-center text-xs text-zinc-500 font-medium shadow-md">
-                        iPhone 13
-                    </div>
-                    <div class="w-10 h-10 rounded-full bg-appleBlue/10 text-appleBlue flex items-center justify-center font-bold">
-                        ⇄
-                    </div>
-                    <div class="w-24 h-44 rounded-3xl bg-gradient-to-b from-amber-100 to-stone-200 border-2 border-amber-300 flex items-center justify-center text-xs text-stone-800 font-semibold shadow-xl">
-                        iPhone 16 Pro
-                    </div>
-                </div>
-            </div>
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 bg-black text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-mono-800 transition-colors cursor-pointer"
+          >
+            Tekshirish uchun joylash (+1★)
+          </button>
+        </form>
 
-        </section>
+        <!-- Joylangan ishlar va tahlillar ro'yxati -->
+        <div id="submissions-list" class="space-y-4">
+          <!-- Dinamik to'ldiriladi -->
+        </div>
+      </section>
+
     </main>
 
-    <!-- CLEAN MULTI-COLUMN APPLE-STYLE FOOTER -->
-    <footer id="support" class="bg-appleGray text-[#6e6e73] text-xs mt-3 pt-6 pb-10 px-4">
-        <div class="max-w-[980px] mx-auto">
-            <!-- Footnotes -->
-            <div class="border-b border-gray-300 pb-5 space-y-2.5 leading-relaxed text-[11px]">
-                <p>1. Apple Intelligence hozirda ayrim mintaqalar va tillarda bepul dasturiy taʼminot yangilanishi sifatida taqdim etilmoqda. Qoʻshimcha tillar va funksiyalar yil davomida qoʻshiladi.</p>
-                <p>2. Trade-in qiymati topshirilayotgan qurilmaning holati, ishlab chiqarilgan yili va konfiguratsiyasiga qarab farq qiladi. Barcha qurilmalar ham kredit olish huquqiga ega emas.</p>
-                <p>3. Batareya quvvati foydalanish va sozlamalarga qarab oʻzgaradi. Batafsil maʼlumot uchun rasmiy qoʻllab-quvvatlash boʻlimiga murojaat qiling.</p>
-            </div>
+    <!-- PASTKI MOBIL NAVIGATSIYA (BOTTOM NAVIGATION BAR) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-mono-200">
+      <div class="max-w-2xl mx-auto grid grid-cols-4">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn py-3 px-2 flex flex-col items-center justify-center gap-1 text-black border-t-2 border-black cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span class="text-[10px] font-bold uppercase tracking-wider">Asosiy</span>
+        </button>
 
-            <!-- Multi-Column Directory -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 py-6 border-b border-gray-300">
-                <div>
-                    <h4 class="font-semibold text-appleTextDark mb-2.5">Xarid va maʼlumot</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#store" class="hover:underline">Doʻkon</a></li>
-                        <li><a href="#mac" class="hover:underline">Mac</a></li>
-                        <li><a href="#ipad" class="hover:underline">iPad</a></li>
-                        <li><a href="#iphone" class="hover:underline">iPhone</a></li>
-                        <li><a href="#watch" class="hover:underline">Watch</a></li>
-                        <li><a href="#airpods" class="hover:underline">AirPods</a></li>
-                    </ul>
-                </div>
+        <button onclick="switchTab('homework')" data-tab="homework" class="nav-btn py-3 px-2 flex flex-col items-center justify-center gap-1 text-mono-400 border-t-2 border-transparent hover:text-black cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          <span class="text-[10px] font-bold uppercase tracking-wider">Homework</span>
+        </button>
 
-                <div>
-                    <h4 class="font-semibold text-appleTextDark mb-2.5">Apple Hamyon</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#support" class="hover:underline">Hamyon</a></li>
-                        <li><a href="#support" class="hover:underline">Apple Pay</a></li>
-                    </ul>
-                    <h4 class="font-semibold text-appleTextDark mt-5 mb-2.5">Hisob</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#support" class="hover:underline">Apple ID boshqaruvi</a></li>
-                        <li><a href="#support" class="hover:underline">iCloud.com</a></li>
-                    </ul>
-                </div>
+        <button onclick="switchTab('vocab')" data-tab="vocab" class="nav-btn py-3 px-2 flex flex-col items-center justify-center gap-1 text-mono-400 border-t-2 border-transparent hover:text-black cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span class="text-[10px] font-bold uppercase tracking-wider">C1/C2 Lug'at</span>
+        </button>
 
-                <div>
-                    <h4 class="font-semibold text-appleTextDark mb-2.5">Koʻngilochar xizmatlar</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#support" class="hover:underline">Apple One</a></li>
-                        <li><a href="#support" class="hover:underline">Apple TV+</a></li>
-                        <li><a href="#support" class="hover:underline">Apple Music</a></li>
-                        <li><a href="#support" class="hover:underline">Apple Arcade</a></li>
-                        <li><a href="#support" class="hover:underline">App Store</a></li>
-                    </ul>
-                </div>
+        <button onclick="switchTab('review')" data-tab="review" class="nav-btn py-3 px-2 flex flex-col items-center justify-center gap-1 text-mono-400 border-t-2 border-transparent hover:text-black cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span class="text-[10px] font-bold uppercase tracking-wider">Band Tahlil</span>
+        </button>
+      </div>
+    </nav>
+  </div>
 
-                <div>
-                    <h4 class="font-semibold text-appleTextDark mb-2.5">Biznes va Taʼlim</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#support" class="hover:underline">Apple va Biznes</a></li>
-                        <li><a href="#support" class="hover:underline">Apple va Taʼlim</a></li>
-                        <li><a href="#support" class="hover:underline">Talabalar uchun xarid</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-semibold text-appleTextDark mb-2.5">Apple haqida</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#support" class="hover:underline">Yangiliklar markazi</a></li>
-                        <li><a href="#support" class="hover:underline">Apple rahbariyati</a></li>
-                        <li><a href="#support" class="hover:underline">Karyera imkoniyatlari</a></li>
-                        <li><a href="#support" class="hover:underline">Ekologiya va masʼuliyat</a></li>
-                        <li><a href="#support" class="hover:underline">Apple bilan bogʻlanish</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Copyright Bottom -->
-            <div class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px]">
-                <p>Mualliflik huquqi © 2026 Apple Inc. Barcha huquqlar himoyalangan.</p>
-                <div class="flex flex-wrap gap-3">
-                    <a href="#support" class="hover:underline">Maxfiylik siyosati</a>
-                    <span>|</span>
-                    <a href="#support" class="hover:underline">Foydalanish shartlari</a>
-                    <span>|</span>
-                    <a href="#support" class="hover:underline">Sayt xaritasi</a>
-                    <span>|</span>
-                    <span class="text-appleTextDark font-medium">Oʻzbekiston</span>
-                </div>
-            </div>
+  <!-- MODAL: YANGI VAZIFA QO'SHISH -->
+  <div id="custom-task-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="bg-white border-2 border-black rounded-2xl max-w-md w-full p-5 shadow-[6px_6px_0px_0px_#000000]">
+      <div class="flex items-center justify-between mb-4">
+        <h4 class="font-black text-base uppercase">Yangi Uyga Vazifa Qo'shish</h4>
+        <button onclick="closeCustomTaskModal()" class="w-8 h-8 rounded-lg border border-mono-300 flex items-center justify-center font-bold hover:border-black cursor-pointer">✕</button>
+      </div>
+      <form id="custom-task-form" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-mono-600 mb-1">Bo'lim</label>
+          <select id="ct-category" class="w-full px-3 py-2.5 rounded-xl border border-mono-300 bg-white text-sm font-semibold focus:border-black focus:outline-none">
+            <option value="Reading">Reading</option>
+            <option value="Listening">Listening</option>
+            <option value="Speaking">Speaking</option>
+            <option value="Writing">Writing</option>
+          </select>
         </div>
-    </footer>
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-mono-600 mb-1">Sarlavha</label>
+          <input type="text" id="ct-title" required placeholder="Masalan: Cambridge 18 Test 2 Reading Passage 3" class="w-full px-3.5 py-2.5 rounded-xl border border-mono-300 text-sm focus:border-black focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-mono-600 mb-1">Material / Savollar matni</label>
+          <textarea id="ct-content" rows="4" required placeholder="Vazifa sharti, savollar yoki matnni kiriting..." class="w-full p-3 rounded-xl border border-mono-300 text-sm focus:border-black focus:outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 bg-black text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-mono-800 cursor-pointer">
+          Saqlash va ro'yxatga qo'shish
+        </button>
+      </form>
+    </div>
+  </div>
 
-    <!-- INTERACTIVE QUICK-BUY / COLOR SELECTOR MODAL -->
-    <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in">
-            <button onclick="closeModal('product-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 font-bold" aria-label="Yopish">✕</button>
-            
-            <span class="text-xs font-semibold uppercase tracking-wider text-orange-600">Yangi</span>
-            <h3 id="modal-title" class="text-2xl sm:text-3xl font-semibold text-appleTextDark mt-1">iPhone 16 Pro</h3>
-            <p id="modal-subtitle" class="text-sm text-appleTextGray mt-1">A18 Pro chipi. Titan korpus.</p>
+  <!-- MODAL: BAND BALL VA TAHLIL YOZISH -->
+  <div id="review-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="bg-white border-2 border-black rounded-2xl max-w-md w-full p-5 shadow-[6px_6px_0px_0px_#000000] max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-base uppercase">Band Ball & Tahlil Yozish</h4>
+        <button onclick="closeReviewModal()" class="w-8 h-8 rounded-lg border border-mono-300 flex items-center justify-center font-bold hover:border-black cursor-pointer">✕</button>
+      </div>
+      <form id="review-form" class="space-y-3">
+        <input type="hidden" id="review-sub-id" />
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-mono-600 mb-1">Taxminiy IELTS Band Ball</label>
+          <select id="review-band" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-black bg-white text-base font-black font-mono focus:outline-none">
+            <option value="5.5">Band 5.5</option>
+            <option value="6.0">Band 6.0</option>
+            <option value="6.5">Band 6.5</option>
+            <option value="7.0" selected>Band 7.0</option>
+            <option value="7.5">Band 7.5</option>
+            <option value="8.0">Band 8.0</option>
+            <option value="8.5">Band 8.5</option>
+            <option value="9.0">Band 9.0</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-mono uppercase text-mono-600 mb-1">Task / Fluency</label>
+            <input type="text" id="review-c1" placeholder="7.0" class="w-full px-3 py-2 rounded-lg border border-mono-300 text-xs font-mono" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono uppercase text-mono-600 mb-1">Coherence</label>
+            <input type="text" id="review-c2" placeholder="7.0" class="w-full px-3 py-2 rounded-lg border border-mono-300 text-xs font-mono" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono uppercase text-mono-600 mb-1">Lexical Resource</label>
+            <input type="text" id="review-c3" placeholder="7.5" class="w-full px-3 py-2 rounded-lg border border-mono-300 text-xs font-mono" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono uppercase text-mono-600 mb-1">Grammar (GRA)</label>
+            <input type="text" id="review-c4" placeholder="6.5" class="w-full px-3 py-2 rounded-lg border border-mono-300 text-xs font-mono" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-mono uppercase text-mono-600 mb-1">Batafsil tahlil va xatolar tahlili</label>
+          <textarea
+            id="review-feedback"
+            rows="4"
+            required
+            placeholder="Kuchli tomonlar, grammatik xatolar va yaxshilash bo'yicha tavsiyalarni yozing..."
+            class="w-full p-3 rounded-xl border border-mono-300 text-sm focus:border-black focus:outline-none"
+          ></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 bg-black text-white font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-mono-800 cursor-pointer">
+          Tahlilni Saqlash (+1★)
+        </button>
+      </form>
+    </div>
+  </div>
 
-            <!-- Interactive Color Preview Box -->
-            <div class="my-6 bg-appleGray rounded-2xl p-6 flex flex-col items-center justify-center">
-                <div id="modal-color-preview" class="w-28 h-28 rounded-3xl shadow-xl transition-all duration-300 border-4 border-white flex items-center justify-center text-xs font-medium text-white">
-                    Titan
+  <!-- FIREBASE & APPLICATION LOGIC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, onSnapshot,
+      collection, serverTimestamp, increment
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==========================================
+    // 1. GLOBAL KONFIGURATSIYA VA BOSHLANG'ICH MA'LUMOTLAR
+    // ==========================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'ielts-ganiyev-rakhimov-v1';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+    let app = null;
+    let db = null;
+    let auth = null;
+    let firebaseUser = null;
+    let isCloudReady = false;
+
+    // Joriy foydalanuvchi ('ganiyev' yoki 'rakhimov')
+    let currentAccount = null;
+    let currentHwFilter = 'ALL';
+    let expandedHwIds = new Set();
+
+    // Bugungi sana kaliti (Toshkent vaqti UTC+5 bo'yicha YYYY-MM-DD)
+    function getTashkentDateInfo() {
+      const now = new Date();
+      // UTC vaqtiga +5 soat qo'shamiz (O'zbekiston vaqti)
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const uzDate = new Date(utc + (3600000 * 5));
+      const yyyy = uzDate.getFullYear();
+      const mm = String(uzDate.getMonth() + 1).padStart(2, '0');
+      const dd = String(uzDate.getDate()).padStart(2, '0');
+      return {
+        dateKey: `${yyyy}-${mm}-${dd}`,
+        dayIndex: uzDate.getDay(), // 0 = Yakshanba, 1 = Dushanba ... 6 = Shanba
+        formattedUz: `${dd}.${mm}.${yyyy}`
+      };
+    }
+
+    // Haftalik jadval qoidalari
+    const WEEKLY_SCHEDULE = [
+      {
+        dayIndex: 1,
+        short: 'DUSH',
+        name: 'Dushanba',
+        title: 'Ganiyev va Rakhimov birgalikda Speaking va Writing',
+        desc: 'Juftlikda Speaking Part 1-2-3 savol-javob mashqi hamda Writing Task 2 struktura va argumentatsiya tahlili.',
+        tag: 'SPEAKING + WRITING'
+      },
+      {
+        dayIndex: 2,
+        short: 'SESH',
+        name: 'Seshanba',
+        title: 'Reading va Listening',
+        desc: 'Academic Reading (True/False/Not Given, Matching Headings) va Listening Section 3-4 intensiv mashqlari.',
+        tag: 'READING + LISTENING'
+      },
+      {
+        dayIndex: 3,
+        short: 'CHOR',
+        name: 'Chorshanba',
+        title: 'Ganiyev va Rakhimov birgalikda Speaking va Writing',
+        desc: 'Cue Card (2 daqiqalik monolog) tayyorlash va Writing Task 1 (grafik va jadvallar tahlili) bo‘yicha o‘zaro tekshiruv.',
+        tag: 'SPEAKING + WRITING'
+      },
+      {
+        dayIndex: 4,
+        short: 'PAY',
+        name: 'Payshanba',
+        title: 'Reading va Listening',
+        desc: 'Vaqt chegarasi ostida (60 daqiqa) 3 ta Reading passage ishlash va Listening xatolarini skript orqali tahlil qilish.',
+        tag: 'READING + LISTENING'
+      },
+      {
+        dayIndex: 5,
+        short: 'JUMA',
+        name: 'Juma',
+        title: 'Ganiyev va Rakhimov birgalikda Speaking va Writing',
+        desc: 'Speaking Part 3 murakkab mavhum savollar muhokamasi va C1/C2 lug‘at boyligini essaylarda qo‘llash.',
+        tag: 'SPEAKING + WRITING'
+      },
+      {
+        dayIndex: 6,
+        short: 'SHAN',
+        name: 'Shanba',
+        title: 'Reading va Listening',
+        desc: 'Yuqori qiyinlikdagi ilmiy matnlar (Passage 3) va turli aksentlardagi Listening mashqlari.',
+        tag: 'READING + LISTENING'
+      },
+      {
+        dayIndex: 0,
+        short: 'YAK',
+        name: 'Yakshanba',
+        title: 'Mock Test va Xatolar ustida ishlash',
+        desc: 'To‘liq formatdagi IELTS Mock Test topshirish, haftalik xatolarni sarhisob qilish va kelgusi hafta maqsadlarini belgilash.',
+        tag: 'MOCK TEST & REVIEW'
+      }
+    ];
+
+    // Haqiqiy IELTS materiallari (Homework boshlang'ich bazasi)
+    const DEFAULT_HOMEWORK = [
+      {
+        id: 'hw_reading_1',
+        category: 'Reading',
+        level: 'Academic • Band 7.5+',
+        title: 'Passage: The Architecture of Urban Microclimates',
+        summary: 'True / False / Not Given va Summary Completion mashqi (15 daqiqa).',
+        content: `READING PASSAGE EXCERPT:\n"As metropolitan areas expand vertically, the phenomenon known as the Urban Heat Island (UHI) effect has intensified. Unlike rural landscapes where solar radiation is dissipated through evapotranspiration by vegetation, dense clusters of asphalt and concrete absorb and re-emit thermal energy long after sunset. Recent empirical studies conducted in Singapore and Zurich demonstrate that integrating vertical forestation—high-rise facades covered in perennial flora—can reduce ambient street-level temperatures by up to 2.4°C while simultaneously mitigating particulate air pollution."\n\nQUESTIONS (Determine TRUE, FALSE, or NOT GIVEN):\n1. Rural areas retain more heat after sunset than densely built city centers.\n2. Vertical forestation in Zurich lowered surrounding temperatures by exactly 3°C.\n3. Plants on building facades contribute to cleaner urban air.\n\nTASK: Javoblaringizni daftarga yozing va matndagi 3 ta C1 so'zni lug'at bankiga kiriting.`
+      },
+      {
+        id: 'hw_listening_1',
+        category: 'Listening',
+        level: 'Section 4 • Academic Lecture',
+        title: 'Lecture Drill: Deep-Sea Bioluminescence & Note Completion',
+        summary: 'Section 4 formatidagi akademik ma’ruza tahlili va kalit so‘zlarni aniqlash.',
+        content: `LISTENING SECTION 4 SCRIPT & GAP-FILL DRILL:\nRead the academic lecture excerpt carefully and identify the missing ONE WORD ONLY concepts based on context clues:\n\n"In the bathypelagic zone, roughly 1,000 meters below the ocean surface, sunlight is entirely absent. Consequently, nearly 76% of macroscopic marine organisms rely on bioluminescence—a biochemical reaction involving the light-emitting molecule luciferin and the enzyme luciferase. Rather than serving a single evolutionary purpose, this cold light functions as a multifaceted survival mechanism: anglerfish utilize a luminous lure to attract [1. ________], whereas certain species of squid eject a glowing cloud to distract approaching [2. ________]."\n\nPRACTICE INSTRUCTIONS:\n1. Cambridge IELTS Listening Test (Section 3 & 4) dan 20 ta savol ishlang.\n2. Skriptni ochib, o'tkazib yuborilgan "distractor" (chalg'ituvchi) iboralarni belgilang.`
+      },
+      {
+        id: 'hw_speaking_1',
+        category: 'Speaking',
+        level: 'Part 1 • Part 2 • Part 3',
+        title: 'Full Speaking Set: Technology, Innovation & Human Habits',
+        summary: 'Juftlikda taymer bilan 14 daqiqalik jonli savol-javob mashqi.',
+        content: `SPEAKING PART 1 (4-5 mins):\n- How often do you rely on digital apps to organize your daily schedule?\n- Do you prefer reading physical books or digital articles? Why?\n- Has your use of technology changed significantly over the past five years?\n\nSPEAKING PART 2 — CUE CARD (1 min prep, 2 mins talk):\nDescribe a piece of modern technology that has made your studies or work more efficient.\nYou should say:\n• what this technology is\n• when you started using it\n• how it helps you in your daily routine\nand explain why you consider it indispensable.\n\nSPEAKING PART 3 (Discussion):\n- To what extent does constant connectivity diminish people's ability to focus deeply?\n- Should governments regulate the development of artificial intelligence in education?`
+      },
+      {
+        id: 'hw_writing_t2',
+        category: 'Writing',
+        level: 'Task 2 • 250+ Words • 40 mins',
+        title: 'Essay Prompt: Economic Growth vs. Environmental Preservation',
+        summary: 'Discuss both views and give your own opinion (Band 8.0 struktura).',
+        content: `WRITING TASK 2 PROMPT:\n"Some people argue that developing nations should prioritize rapid economic growth even if it leads to environmental degradation, while others believe that ecological protection must take precedence regardless of economic consequences.\n\nDiscuss both these views and give your own opinion."\n\nBAND 8.0 CHECKLIST:\n• Introduction: Paraphrase prompt + clear thesis statement.\n• Body Paragraph 1: Arguments for economic prioritization (poverty alleviation, infrastructure).\n• Body Paragraph 2: Arguments for environmental sustainability (irreversible climate damage, long-term costs).\n• Conclusion: Balanced synthesis + clear personal stance.\n\nYozib bo'lgach, "Band Tahlil" bo'limiga joylang va sherigingizdan tekshirishni so'rang!`
+      },
+      {
+        id: 'hw_writing_t1',
+        category: 'Writing',
+        level: 'Task 1 • 150+ Words • 20 mins',
+        title: 'Academic Report: Renewable Energy Transition (2010–2025)',
+        summary: 'Overview yozish va dinamik raqamlarni solishtirish mashqi.',
+        content: `WRITING TASK 1 DATA SUMMARY:\nCompare electricity generation (in Terawatt-hours) across three sources in Germany between 2010 and 2025:\n- Solar & Wind: rose sharply from 95 TWh (2010) to 285 TWh (2025), overtaking fossil fuels.\n- Coal & Natural Gas: declined steadily from 360 TWh (2010) to 170 TWh (2025).\n- Nuclear Power: dropped from 140 TWh (2010) to 0 TWh (2025) following complete phase-out.\n\nTASK:\n1. Kuchli "Overview" (umumiy tendensiya) xatboshisini yozing (raqamlarsiz).\n2. Eng kamida 4 xil taqqoslash konstruksiyasidan foydalaning (e.g., "witnessed a threefold surge", "experienced a steady contraction").`
+      }
+    ];
+
+    // Boshlang'ich C1/C2 lug'at namunalari
+    const DEFAULT_VOCAB = [
+      {
+        id: 'v_1',
+        word: 'Ubiquitous',
+        meaning: '[C1] Hamma joyda uchraydigan, keng tarqalgan (omnipresent)',
+        example: 'Digital surveillance has become ubiquitous in major metropolitan hubs.',
+        addedBy: 'ganiyev',
+        createdAt: 1700000001000
+      },
+      {
+        id: 'v_2',
+        word: 'Exacerbate',
+        meaning: '[C1] Muammo yoki vaziyatni yanada og‘irlashtirmoq',
+        example: 'Unchecked urbanization can exacerbate traffic congestion and air pollution.',
+        addedBy: 'rakhimov',
+        createdAt: 1700000002000
+      },
+      {
+        id: 'v_3',
+        word: 'Paradigm shift',
+        meaning: '[C2] Tub o‘zgarish, qarashlar yoki tizimning keskin yangilanishi',
+        example: 'Remote work represents a fundamental paradigm shift in corporate culture.',
+        addedBy: 'ganiyev',
+        createdAt: 1700000003000
+      }
+    ];
+
+    // Ilova holati (State)
+    let state = {
+      users: {
+        ganiyev: { name: 'Ganiyev', totalStars: 0, dailyStars: {}, completedTasks: {} },
+        rakhimov: { name: 'Rakhimov', totalStars: 0, dailyStars: {}, completedTasks: {} }
+      },
+      homework: [...DEFAULT_HOMEWORK],
+      vocab: [...DEFAULT_VOCAB],
+      submissions: []
+    };
+
+    // ==========================================
+    // 2. FIREBASE INITSIALIZATSIYA VA REAL-TIME SYNC
+    // ==========================================
+    async function initCloudSync() {
+      const syncBadgeLogin = document.getElementById('sync-badge-login');
+      const syncStatusText = document.getElementById('sync-status-text');
+
+      if (!firebaseConfig) {
+        if (syncBadgeLogin) syncBadgeLogin.textContent = 'Lokal rejim';
+        if (syncStatusText) syncStatusText.textContent = 'Lokal rejim';
+        return;
+      }
+
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Auth first before any Firestore operations
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        firebaseUser = auth.currentUser;
+        isCloudReady = true;
+
+        if (syncBadgeLogin) syncBadgeLogin.textContent = 'Cloud Tayyor ●';
+        if (syncStatusText) syncStatusText.textContent = 'Jonli sinxron ●';
+
+        // Boshlang'ich hujjatlarni tekshirish va real-time tinglovchilarni ulash
+        await ensureInitialCloudDocs();
+        attachRealtimeListeners();
+      } catch (err) {
+        console.error('Firebase ulanish xatosi:', err);
+        if (syncBadgeLogin) syncBadgeLogin.textContent = 'Oflayn rejim';
+        if (syncStatusText) syncStatusText.textContent = 'Qayta ulanmoqda...';
+      }
+    }
+
+    // Firestore yo'llari (RULE 1: /artifacts/{appId}/public/data/{collectionName})
+    function getPublicDocRef(collectionName, docId) {
+      return doc(db, 'artifacts', appId, 'public', 'data', collectionName, docId);
+    }
+
+    function getPublicColRef(collectionName) {
+      return collection(db, 'artifacts', appId, 'public', 'data', collectionName);
+    }
+
+    async function ensureInitialCloudDocs() {
+      if (!firebaseUser || !isCloudReady) return;
+
+      // 1. Ganiyev va Rakhimov profillari
+      for (const key of ['ganiyev', 'rakhimov']) {
+        const userRef = getPublicDocRef('ielts_users', key);
+        const snap = await getDoc(userRef);
+        if (!snap.exists()) {
+          await setDoc(userRef, {
+            name: key === 'ganiyev' ? 'Ganiyev' : 'Rakhimov',
+            totalStars: 0,
+            dailyStars: {},
+            completedTasks: {}
+          });
+        }
+      }
+
+      // 2. Homework boshlang'ich materiallari
+      for (const hw of DEFAULT_HOMEWORK) {
+        const hwRef = getPublicDocRef('ielts_homework', hw.id);
+        const snap = await getDoc(hwRef);
+        if (!snap.exists()) {
+          await setDoc(hwRef, { ...hw, createdAt: Date.now() });
+        }
+      }
+
+      // 3. Boshlang'ich C1/C2 lug'at
+      for (const v of DEFAULT_VOCAB) {
+        const vRef = getPublicDocRef('ielts_vocab', v.id);
+        const snap = await getDoc(vRef);
+        if (!snap.exists()) {
+          await setDoc(vRef, v);
+        }
+      }
+    }
+
+    function attachRealtimeListeners() {
+      if (!firebaseUser || !isCloudReady) return;
+
+      // 1. Foydalanuvchilar (yulduzchalar va pitichkalar) real-time kuzatuvi
+      onSnapshot(
+        getPublicColRef('ielts_users'),
+        (snapshot) => {
+          snapshot.forEach((docSnap) => {
+            const id = docSnap.id;
+            if (id === 'ganiyev' || id === 'rakhimov') {
+              const data = docSnap.data();
+              state.users[id] = {
+                name: data.name || (id === 'ganiyev' ? 'Ganiyev' : 'Rakhimov'),
+                totalStars: Number(data.totalStars || 0),
+                dailyStars: data.dailyStars || {},
+                completedTasks: data.completedTasks || {}
+              };
+            }
+          });
+          renderAll();
+        },
+        (error) => console.error('Users snapshot error:', error)
+      );
+
+      // 2. Homework real-time kuzatuvi
+      onSnapshot(
+        getPublicColRef('ielts_homework'),
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          if (items.length > 0) {
+            items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            state.homework = items;
+            renderAll();
+          }
+        },
+        (error) => console.error('Homework snapshot error:', error)
+      );
+
+      // 3. C1/C2 Lug'at real-time kuzatuvi
+      onSnapshot(
+        getPublicColRef('ielts_vocab'),
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.vocab = items;
+          renderAll();
+        },
+        (error) => console.error('Vocab snapshot error:', error)
+      );
+
+      // 4. Band tahlil va javoblar real-time kuzatuvi
+      onSnapshot(
+        getPublicColRef('ielts_submissions'),
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.submissions = items;
+          renderAll();
+        },
+        (error) => console.error('Submissions snapshot error:', error)
+      );
+    }
+
+    // ==========================================
+    // 3. YULDUZCHA (★) VA PITICHKA (✓) LOGIKASI
+    // ==========================================
+    async function awardStars(accountKey, delta) {
+      const { dateKey } = getTashkentDateInfo();
+      const userObj = state.users[accountKey];
+      const currentTotal = Number(userObj.totalStars || 0);
+      const currentDaily = Number((userObj.dailyStars && userObj.dailyStars[dateKey]) || 0);
+
+      const newTotal = Math.max(0, currentTotal + delta);
+      const newDaily = Math.max(0, currentDaily + delta);
+
+      // Lokal darhol yangilash (optimistic UI)
+      userObj.totalStars = newTotal;
+      if (!userObj.dailyStars) userObj.dailyStars = {};
+      userObj.dailyStars[dateKey] = newDaily;
+      renderAll();
+
+      if (firebaseUser && isCloudReady) {
+        try {
+          const userRef = getPublicDocRef('ielts_users', accountKey);
+          await setDoc(userRef, {
+            name: userObj.name,
+            totalStars: newTotal,
+            dailyStars: {
+              ...userObj.dailyStars,
+              [dateKey]: newDaily
+            }
+          }, { merge: true });
+        } catch (e) {
+          console.error('Yulduzcha saqlashda xato:', e);
+        }
+      }
+    }
+
+    window.toggleHomeworkCheck = async function(hwId) {
+      if (!currentAccount) return;
+      const userObj = state.users[currentAccount];
+      const isDone = Boolean(userObj.completedTasks && userObj.completedTasks[hwId]);
+      const nextState = !isDone;
+      const starDelta = nextState ? 2 : -2;
+
+      // Optimistic update
+      if (!userObj.completedTasks) userObj.completedTasks = {};
+      userObj.completedTasks[hwId] = nextState;
+
+      await awardStars(currentAccount, starDelta);
+
+      if (firebaseUser && isCloudReady) {
+        try {
+          const userRef = getPublicDocRef('ielts_users', currentAccount);
+          await setDoc(userRef, {
+            completedTasks: {
+              [hwId]: nextState
+            }
+          }, { merge: true });
+        } catch (e) {
+          console.error('Pitichka sinxronizatsiya xatosi:', e);
+        }
+      }
+
+      if (nextState) {
+        showToast(`Vazifa bajarildi! +2★ qo'shildi (${userObj.name})`);
+      } else {
+        showToast(`Belgi bekor qilindi (-2★)`);
+      }
+    };
+
+    // ==========================================
+    // 4. AKKAUNTGA KIRISH / CHIQISH
+    // ==========================================
+    window.quickFillLogin = function(code) {
+      const input = document.getElementById('access-code');
+      input.value = code;
+      document.getElementById('login-form').dispatchEvent(new Event('submit'));
+    };
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = document.getElementById('access-code').value.trim().toLowerCase();
+      const errEl = document.getElementById('login-error');
+
+      if (raw === 'ganiyev' || raw === 'rakhimov') {
+        errEl.classList.add('hidden');
+        loginAs(raw);
+      } else {
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    function loginAs(accountKey) {
+      currentAccount = accountKey;
+      const displayName = accountKey === 'ganiyev' ? 'GANIYEV' : 'RAKHIMOV';
+      document.getElementById('header-username').textContent = displayName;
+      document.getElementById('user-avatar').textContent = displayName[0];
+
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('app-shell').classList.add('flex');
+
+      renderAll();
+      showToast(`Xush kelibsiz, ${displayName}!`);
+    }
+
+    window.logoutUser = function() {
+      currentAccount = null;
+      document.getElementById('access-code').value = '';
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('flex');
+      document.getElementById('login-screen').classList.remove('hidden');
+    };
+
+    // ==========================================
+    // 5. NAVIGATSIYA VA INTERAKTIV FUNKSIYALAR
+    // ==========================================
+    window.switchTab = function(tabName) {
+      const sections = ['dashboard', 'homework', 'vocab', 'review'];
+      sections.forEach((sec) => {
+        const el = document.getElementById(`tab-${sec}`);
+        if (el) {
+          if (sec === tabName) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const target = btn.getAttribute('data-tab');
+        if (target === tabName) {
+          btn.classList.remove('text-mono-400', 'border-transparent');
+          btn.classList.add('text-black', 'border-black');
+        } else {
+          btn.classList.add('text-mono-400', 'border-transparent');
+          btn.classList.remove('text-black', 'border-black');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.toggleFullSchedule = function() {
+      const list = document.getElementById('full-schedule-list');
+      const btn = document.getElementById('schedule-toggle-btn');
+      const isHidden = list.classList.contains('hidden');
+      if (isHidden) {
+        list.classList.remove('hidden');
+        btn.textContent = 'Yopish ↑';
+      } else {
+        list.classList.add('hidden');
+        btn.textContent = "To'liq jadval ↓";
+      }
+    };
+
+    window.setHwFilter = function(category) {
+      currentHwFilter = category;
+      document.querySelectorAll('.hw-filter-btn').forEach((btn) => {
+        const cat = btn.getAttribute('data-hw-filter');
+        if (cat === category) {
+          btn.className = 'hw-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-black bg-black text-white cursor-pointer shrink-0';
+        } else {
+          btn.className = 'hw-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-mono-300 bg-white text-mono-700 hover:border-black cursor-pointer shrink-0';
+        }
+      });
+      renderHomeworkList();
+    };
+
+    window.toggleHwExpand = function(hwId) {
+      if (expandedHwIds.has(hwId)) {
+        expandedHwIds.delete(hwId);
+      } else {
+        expandedHwIds.add(hwId);
+      }
+      renderHomeworkList();
+    };
+
+    // Custom Task Modal
+    window.openCustomTaskModal = function() {
+      const modal = document.getElementById('custom-task-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeCustomTaskModal = function() {
+      const modal = document.getElementById('custom-task-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    document.getElementById('custom-task-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentAccount) return;
+
+      const category = document.getElementById('ct-category').value;
+      const title = document.getElementById('ct-title').value.trim();
+      const content = document.getElementById('ct-content').value.trim();
+      if (!title || !content) return;
+
+      const newId = 'hw_custom_' + Date.now();
+      const newHw = {
+        id: newId,
+        category,
+        level: `Qo'shdi: ${currentAccount.toUpperCase()}`,
+        title,
+        summary: content.slice(0, 75) + (content.length > 75 ? '...' : ''),
+        content,
+        createdAt: Date.now()
+      };
+
+      state.homework.push(newHw);
+      closeCustomTaskModal();
+      document.getElementById('custom-task-form').reset();
+      renderHomeworkList();
+
+      if (firebaseUser && isCloudReady) {
+        try {
+          await setDoc(getPublicDocRef('ielts_homework', newId), newHw);
+        } catch (err) {
+          console.error('Custom task error:', err);
+        }
+      }
+      showToast('Yangi vazifa qo‘shildi!');
+    });
+
+    // ==========================================
+    // 6. C1/C2 LUG'AT BANKI QO'SHISH
+    // ==========================================
+    document.getElementById('vocab-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentAccount) return;
+
+      const word = document.getElementById('vocab-word').value.trim();
+      const meaning = document.getElementById('vocab-meaning').value.trim();
+      const example = document.getElementById('vocab-example').value.trim();
+      if (!word || !meaning || !example) return;
+
+      const newId = 'v_' + Date.now();
+      const newEntry = {
+        id: newId,
+        word,
+        meaning,
+        example,
+        addedBy: currentAccount,
+        createdAt: Date.now()
+      };
+
+      state.vocab.unshift(newEntry);
+      document.getElementById('vocab-form').reset();
+      await awardStars(currentAccount, 1);
+
+      if (firebaseUser && isCloudReady) {
+        try {
+          await setDoc(getPublicDocRef('ielts_vocab', newId), newEntry);
+        } catch (err) {
+          console.error('Vocab save error:', err);
+        }
+      }
+      showToast(`"${word}" lug'atga qo'shildi! +1★`);
+    });
+
+    // ==========================================
+    // 7. SPEAKING & WRITING BAND BALL VA TAHLIL
+    // ==========================================
+    document.getElementById('submission-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentAccount) return;
+
+      const skill = document.getElementById('sub-skill').value;
+      const topic = document.getElementById('sub-topic').value.trim();
+      const content = document.getElementById('sub-content').value.trim();
+      if (!topic || !content) return;
+
+      const newId = 'sub_' + Date.now();
+      const newSub = {
+        id: newId,
+        author: currentAccount,
+        skill,
+        topic,
+        content,
+        createdAt: Date.now(),
+        reviews: []
+      };
+
+      state.submissions.unshift(newSub);
+      document.getElementById('submission-form').reset();
+      await awardStars(currentAccount, 1);
+
+      if (firebaseUser && isCloudReady) {
+        try {
+          await setDoc(getPublicDocRef('ielts_submissions', newId), newSub);
+        } catch (err) {
+          console.error('Submission save error:', err);
+        }
+      }
+      showToast('Javob tekshirish uchun joylandi! +1★');
+    });
+
+    window.openReviewModal = function(subId) {
+      document.getElementById('review-sub-id').value = subId;
+      const modal = document.getElementById('review-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeReviewModal = function() {
+      const modal = document.getElementById('review-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    document.getElementById('review-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentAccount) return;
+
+      const subId = document.getElementById('review-sub-id').value;
+      const band = document.getElementById('review-band').value;
+      const c1 = document.getElementById('review-c1').value.trim() || '-';
+      const c2 = document.getElementById('review-c2').value.trim() || '-';
+      const c3 = document.getElementById('review-c3').value.trim() || '-';
+      const c4 = document.getElementById('review-c4').value.trim() || '-';
+      const feedback = document.getElementById('review-feedback').value.trim();
+
+      const targetSub = state.submissions.find((s) => s.id === subId);
+      if (!targetSub) return;
+
+      const reviewObj = {
+        reviewer: currentAccount,
+        band,
+        criteria: { c1, c2, c3, c4 },
+        feedback,
+        createdAt: Date.now()
+      };
+
+      const updatedReviews = [...(targetSub.reviews || []), reviewObj];
+      targetSub.reviews = updatedReviews;
+
+      closeReviewModal();
+      document.getElementById('review-form').reset();
+      await awardStars(currentAccount, 1);
+
+      if (firebaseUser && isCloudReady) {
+        try {
+          await updateDoc(getPublicDocRef('ielts_submissions', subId), {
+            reviews: updatedReviews
+          });
+        } catch (err) {
+          console.error('Review save error:', err);
+        }
+      }
+      showToast(`Band ${band} tahlili saqlandi! +1★`);
+    });
+
+    // ==========================================
+    // 8. UI RENDER FUNKSIYALARI
+    // ==========================================
+    function renderAll() {
+      if (!currentAccount) return;
+      renderHeaderStats();
+      renderSchedule();
+      renderLeaderboard();
+      renderHomeworkList();
+      renderVocabList();
+      renderSubmissionsList();
+    }
+
+    function renderHeaderStats() {
+      const { dateKey } = getTashkentDateInfo();
+      const me = state.users[currentAccount];
+      const todayStars = (me.dailyStars && me.dailyStars[dateKey]) || 0;
+      const totalStars = me.totalStars || 0;
+
+      document.getElementById('header-today-stars').textContent = todayStars;
+      document.getElementById('header-total-stars').textContent = totalStars;
+
+      const completedCount = state.homework.filter((h) => me.completedTasks && me.completedTasks[h.id]).length;
+      document.getElementById('dash-hw-done').textContent = completedCount;
+      document.getElementById('dash-hw-total').textContent = state.homework.length;
+      document.getElementById('dash-vocab-count').textContent = state.vocab.length;
+    }
+
+    function renderSchedule() {
+      const { dayIndex, formattedUz } = getTashkentDateInfo();
+      const todayRule = WEEKLY_SCHEDULE.find((d) => d.dayIndex === dayIndex) || WEEKLY_SCHEDULE[0];
+
+      document.getElementById('today-date-label').textContent = formattedUz;
+      document.getElementById('today-day-uz').textContent = todayRule.name;
+      document.getElementById('today-mode-tag').textContent = todayRule.tag;
+      document.getElementById('today-focus-title').textContent = todayRule.title;
+      document.getElementById('today-focus-desc').textContent = todayRule.desc;
+
+      // 7 kunlik tugmalar
+      const pillsEl = document.getElementById('week-pills');
+      pillsEl.innerHTML = WEEKLY_SCHEDULE.map((item) => {
+        const isToday = item.dayIndex === dayIndex;
+        return `
+          <div class="py-2 px-1 rounded-lg text-center border ${
+            isToday
+              ? 'bg-white text-black border-white font-black'
+              : 'bg-mono-900 text-mono-400 border-mono-800 font-medium'
+          }">
+            <div class="text-[10px] font-mono">${item.short}</div>
+            <div class="text-[9px] mt-0.5 truncate">${isToday ? 'BUGUN' : '•'}</div>
+          </div>
+        `;
+      }).join('');
+
+      // To'liq jadval ro'yxati
+      const fullListEl = document.getElementById('full-schedule-list');
+      fullListEl.innerHTML = WEEKLY_SCHEDULE.map((item) => {
+        const isToday = item.dayIndex === dayIndex;
+        return `
+          <div class="p-2.5 rounded-xl border ${
+            isToday ? 'border-white bg-mono-800 text-white' : 'border-mono-800 bg-mono-900/60 text-mono-300'
+          } flex items-center justify-between gap-2">
+            <div>
+              <span class="font-bold">${item.name}:</span>
+              <span class="text-mono-300">${item.title}</span>
+            </div>
+            ${isToday ? '<span class="text-[9px] font-mono px-1.5 py-0.5 bg-white text-black rounded font-bold shrink-0">BUGUN</span>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLeaderboard() {
+      const { dateKey } = getTashkentDateInfo();
+      const g = state.users.ganiyev;
+      const r = state.users.rakhimov;
+
+      const gToday = Number((g.dailyStars && g.dailyStars[dateKey]) || 0);
+      const rToday = Number((r.dailyStars && r.dailyStars[dateKey]) || 0);
+
+      const players = [
+        { key: 'ganiyev', name: 'GANIYEV', today: gToday, total: Number(g.totalStars || 0) },
+        { key: 'rakhimov', name: 'RAKHIMOV', today: rToday, total: Number(r.totalStars || 0) }
+      ];
+
+      // Bugungi yulduzchalar bo'yicha saralash (teng bo'lsa umumiy yulduzcha bo'yicha)
+      players.sort((a, b) => {
+        if (b.today !== a.today) return b.today - a.today;
+        return b.total - a.total;
+      });
+
+      const container = document.getElementById('leaderboard-container');
+      container.innerHTML = players.map((p, index) => {
+        const rank = index + 1;
+        const isFirst = rank === 1;
+        const isMe = p.key === currentAccount;
+
+        return `
+          <div class="p-3.5 rounded-xl border-2 transition-all ${
+            isFirst
+              ? 'border-black bg-mono-50 shadow-[3px_3px_0px_0px_#000000]'
+              : 'border-mono-300 bg-white'
+          } flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center font-black font-mono text-sm ${
+                isFirst ? 'bg-black text-white' : 'bg-mono-200 text-mono-700'
+              }">
+                #${rank}
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-black text-sm tracking-tight">${p.name}</span>
+                  ${isMe ? '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-mono-200 text-black font-bold">SIZ</span>' : ''}
+                  ${isFirst ? '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black text-white font-bold">1-O\'RIN</span>' : '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-mono-100 text-mono-600">2-O\'RIN</span>'}
                 </div>
-                <p id="modal-selected-color-name" class="mt-3 text-xs font-medium text-appleTextDark">Rang: Sahro titani</p>
-                
-                <!-- Color Swatches -->
-                <div id="modal-swatches" class="flex items-center gap-3 mt-3"></div>
-            </div>
-
-            <!-- Storage / Configuration Options -->
-            <div class="mb-6">
-                <p class="text-xs font-semibold text-appleTextDark mb-2">Xotira hajmini tanlang:</p>
-                <div id="modal-capacities" class="grid grid-cols-3 gap-2"></div>
-            </div>
-
-            <!-- Price & Add to Bag -->
-            <div class="flex items-center justify-between pt-4 border-t border-gray-200">
-                <div>
-                    <p class="text-xs text-appleTextGray">Jami narxi:</p>
-                    <p id="modal-price" class="text-xl font-bold text-appleTextDark">$999</p>
+                <div class="text-[11px] text-mono-500 font-mono mt-0.5">
+                  Umumiy jamg'arma: <strong class="text-black">${p.total}★</strong>
                 </div>
-                <button onclick="addToBag()" class="bg-appleBlue hover:bg-appleBlueHover text-white font-medium text-sm px-6 py-3 rounded-full transition-all shadow-md">
-                    Savatga qoʻshish
-                </button>
+              </div>
             </div>
-        </div>
-    </div>
 
-    <!-- DETAILS ("BATAFSIL") MODAL -->
-    <div id="details-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closeModal('details-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 font-bold">✕</button>
-            <h3 id="details-title" class="text-2xl font-semibold text-appleTextDark">Texnik xususiyatlar</h3>
-            <ul id="details-list" class="mt-4 space-y-3 text-sm text-gray-700"></ul>
-            <div class="mt-6 flex justify-end">
-                <button onclick="closeModal('details-modal')" class="bg-appleTextDark text-white text-sm px-6 py-2.5 rounded-full">Yopish</button>
+            <div class="text-right">
+              <div class="text-lg font-black font-mono leading-none">${p.today}★</div>
+              <div class="text-[10px] font-mono uppercase text-mono-500 mt-1">Bugun</div>
             </div>
-        </div>
-    </div>
+          </div>
+        `;
+      }).join('');
 
-    <!-- BAG / CART MODAL -->
-    <div id="bag-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closeModal('bag-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 font-bold">✕</button>
-            <h3 class="text-2xl font-semibold text-appleTextDark">Sizning savatingiz</h3>
-            <div id="bag-items" class="my-5 space-y-3 max-h-60 overflow-y-auto">
-                <p class="text-sm text-appleTextGray">Savatingiz hozircha boʻsh.</p>
-            </div>
-            <div id="bag-footer" class="hidden pt-4 border-t border-gray-200 flex items-center justify-between">
-                <div>
-                    <span class="text-xs text-appleTextGray">Umumiy summa:</span>
-                    <p id="bag-total" class="text-lg font-bold text-appleTextDark">$0</p>
+      // Progress bar yangilash
+      document.getElementById('bar-ganiyev-stars').textContent = gToday;
+      document.getElementById('bar-rakhimov-stars').textContent = rToday;
+
+      const sumToday = gToday + rToday;
+      const gPercent = sumToday === 0 ? 50 : Math.round((gToday / sumToday) * 100);
+      const rPercent = 100 - gPercent;
+      document.getElementById('activity-bar-ganiyev').style.width = `${gPercent}%`;
+      document.getElementById('activity-bar-rakhimov').style.width = `${rPercent}%`;
+    }
+
+    function renderHomeworkList() {
+      const container = document.getElementById('homework-list');
+      const me = state.users[currentAccount];
+      const partnerKey = currentAccount === 'ganiyev' ? 'rakhimov' : 'ganiyev';
+      const partner = state.users[partnerKey];
+
+      const filtered = state.homework.filter((item) =>
+        currentHwFilter === 'ALL' ? true : item.category === currentHwFilter
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center border border-mono-300 rounded-2xl text-xs text-mono-500">Bu bo'limda hozircha vazifalar yo'q.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((hw) => {
+        const myDone = Boolean(me.completedTasks && me.completedTasks[hw.id]);
+        const partnerDone = Boolean(partner.completedTasks && partner.completedTasks[hw.id]);
+        const isExpanded = expandedHwIds.has(hw.id);
+
+        return `
+          <div class="border ${myDone ? 'border-black bg-mono-50' : 'border-mono-300 bg-white'} rounded-2xl p-4 transition-all">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1 cursor-pointer" onclick="toggleHwExpand('${hw.id}')">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-black text-white">
+                    ${escapeHtml(hw.category)}
+                  </span>
+                  <span class="text-[10px] font-mono text-mono-500">
+                    ${escapeHtml(hw.level || '')}
+                  </span>
                 </div>
-                <button onclick="checkoutOrder()" class="bg-appleBlue hover:bg-appleBlueHover text-white text-sm font-medium px-6 py-2.5 rounded-full">Buyurtma berish</button>
+                <h4 class="font-extrabold text-sm sm:text-base leading-snug ${myDone ? 'line-through text-mono-500' : 'text-black'}">
+                  ${escapeHtml(hw.title)}
+                </h4>
+                <p class="text-xs text-mono-600 mt-1">${escapeHtml(hw.summary || '')}</p>
+              </div>
+
+              <!-- PITICHKA (✓) TUGMASI -->
+              <button
+                type="button"
+                onclick="toggleHomeworkCheck('${hw.id}')"
+                title="${myDone ? 'Bajarilgan (bekor qilish uchun bosing)' : 'Bajarildi deb belgilash (+2★)'}"
+                class="w-11 h-11 rounded-xl border-2 flex items-center justify-center shrink-0 transition-all cursor-pointer ${
+                  myDone
+                    ? 'bg-black border-black text-white shadow-[2px_2px_0px_0px_#71717A]'
+                    : 'bg-white border-mono-400 text-transparent hover:border-black'
+                }"
+              >
+                <span class="text-xl font-black leading-none">✓</span>
+              </button>
             </div>
-        </div>
-    </div>
 
-    <!-- TRADE-IN CALCULATOR MODAL -->
-    <div id="tradein-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closeModal('tradein-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 font-bold">✕</button>
-            <h3 class="text-2xl font-semibold text-appleTextDark">Apple Trade In</h3>
-            <p class="text-sm text-appleTextGray mt-1">Eski qurilmangiz modelini tanlang:</p>
-            <select id="tradein-select" onchange="calculateTradeIn()" class="w-full mt-4 p-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-appleBlue">
-                <option value="550">iPhone 15 Pro Max — $550 gacha</option>
-                <option value="420">iPhone 14 Pro — $420 gacha</option>
-                <option value="300">iPhone 13 — $300 gacha</option>
-                <option value="200">iPhone 12 — $200 gacha</option>
-            </select>
-            <div class="mt-5 bg-appleGray p-4 rounded-2xl text-center">
-                <p class="text-xs text-appleTextGray">Taxminiy chegirma qiymati:</p>
-                <p id="tradein-value" class="text-3xl font-bold text-appleBlue mt-1">$550</p>
+            <!-- Sherik holati va Materialni ochish tugmasi -->
+            <div class="mt-3 pt-2.5 border-t border-mono-200 flex items-center justify-between text-[11px] font-mono">
+              <div class="flex items-center gap-2 text-mono-600">
+                <span>${partner.name}: <strong>${partnerDone ? '✓ Bajardi' : '○ Kutilmoqda'}</strong></span>
+              </div>
+              <button
+                type="button"
+                onclick="toggleHwExpand('${hw.id}')"
+                class="font-bold text-black underline cursor-pointer"
+              >
+                ${isExpanded ? 'Materialni yopish ↑' : 'Materialni o‘qish ↓'}
+              </button>
             </div>
-            <button onclick="closeModal('tradein-modal')" class="w-full mt-5 bg-appleBlue text-white text-sm font-medium py-3 rounded-full">Tushunarli</button>
+
+            <!-- Kengaytirilgan IELTS Material Matni -->
+            ${isExpanded ? `
+              <div class="mt-3 p-3.5 rounded-xl bg-white border border-mono-300 text-xs sm:text-sm font-mono whitespace-pre-line leading-relaxed text-mono-900">
+                ${escapeHtml(hw.content)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.renderVocabList = function() {
+      const container = document.getElementById('vocab-list');
+      const query = (document.getElementById('vocab-search')?.value || '').trim().toLowerCase();
+
+      const filtered = state.vocab.filter((v) =>
+        v.word.toLowerCase().includes(query) ||
+        v.meaning.toLowerCase().includes(query) ||
+        v.example.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center border border-mono-300 rounded-2xl text-xs text-mono-500">Hech qanday so'z topilmadi.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((v) => `
+        <div class="border border-mono-300 rounded-2xl p-3.5 bg-white hover:border-black transition-colors">
+          <div class="flex items-baseline justify-between gap-2">
+            <h4 class="font-black text-base tracking-tight">${escapeHtml(v.word)}</h4>
+            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-mono-100 text-mono-600">
+              ${escapeHtml(v.addedBy || 'team')} ★
+            </span>
+          </div>
+          <p class="text-xs font-semibold text-mono-800 mt-1">${escapeHtml(v.meaning)}</p>
+          <p class="text-xs text-mono-500 italic mt-1.5 border-l-2 border-black pl-2.5">
+            "${escapeHtml(v.example)}"
+          </p>
         </div>
-    </div>
+      `).join('');
+    };
 
-    <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-appleTextDark text-white text-sm px-5 py-3 rounded-full shadow-xl transition-all">
-        Mahsulot savatga qoʻshildi!
-    </div>
+    function renderSubmissionsList() {
+      const container = document.getElementById('submissions-list');
+      if (state.submissions.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center border border-mono-300 rounded-2xl text-xs text-mono-500">
+            Hali hech qanday Writing yoki Speaking javobi joylanmagan. Yuqoridagi forma orqali birinchi bo'lib joylang!
+          </div>
+        `;
+        return;
+      }
 
-    <script>
-        // Product Catalog Data in Uzbek
-        const products = {
-            iphone16pro: {
-                title: "iPhone 16 Pro",
-                subtitle: "6.3 dyuymli Super Retina XDR displey. A18 Pro chipi.",
-                colors: [
-                    { name: "Sahro titani", hex: "#bfa68f" },
-                    { name: "Tabiiy titan", hex: "#9a9893" },
-                    { name: "Oq titan", hex: "#e5e5e3" },
-                    { name: "Qora titan", hex: "#2c2c2e" }
-                ],
-                capacities: [
-                    { size: "128 GB", price: 999 },
-                    { size: "256 GB", price: 1099 },
-                    { size: "512 GB", price: 1299 }
-                ],
-                specs: [
-                    "Grade 5 titan korpus va Ceramic Shield himoya oynasi",
-                    "48 MP Fusion kamera va 5x optik zumli Telefoto",
-                    "4K 120 kadr/soniya Dolby Vision video yozish",
-                    "A18 Pro chipi — Apple Intelligence uchun yaratilgan"
-                ]
-            },
-            iphone16: {
-                title: "iPhone 16",
-                subtitle: "6.1 dyuymli Super Retina XDR displey. A18 chipi.",
-                colors: [
-                    { name: "Ultramarin", hex: "#4f6ef7" },
-                    { name: "Firuzarang", hex: "#6ab8b5" },
-                    { name: "Pushti", hex: "#f49ac2" },
-                    { name: "Qora", hex: "#272729" }
-                ],
-                capacities: [
-                    { size: "128 GB", price: 799 },
-                    { size: "256 GB", price: 899 },
-                    { size: "512 GB", price: 1099 }
-                ],
-                specs: [
-                    "Yangi Kamera Boshqaruvi (Camera Control) tugmasi",
-                    "48 MP Fusion kamera va fazoviy suratga olish",
-                    "A18 chipi bilan 30% tezroq unumdorlik",
-                    "22 soatgacha video tomosha qilish quvvati"
-                ]
-            },
-            macbookpro: {
-                title: "MacBook Pro 14",
-                subtitle: "M4 chipi. Liquid Retina XDR displey.",
-                colors: [
-                    { name: "Kosmik qora", hex: "#232325" },
-                    { name: "Kumushrang", hex: "#d4d4d8" }
-                ],
-                capacities: [
-                    { size: "512 GB SSD", price: 1599 },
-                    { size: "1 TB SSD", price: 1799 },
-                    { size: "2 TB SSD", price: 2199 }
-                ],
-                specs: [
-                    "Apple M4, M4 Pro yoki M4 Max protsessorlari",
-                    "1600 nit yorqinlikdagi Liquid Retina XDR ekran",
-                    "24 soatgacha rekord darajadagi batareya quvvati",
-                    "Uchta Thunderbolt 4/5 porti, HDMI va SDXC uyasi"
-                ]
-            },
-            watch10: {
-                title: "Apple Watch Series 10",
-                subtitle: "Eng yupqa korpus va keng burchakli OLED displey.",
-                colors: [
-                    { name: "Yaltiroq qora", hex: "#18181b" },
-                    { name: "Atirgul oltin", hex: "#e2b4a6" },
-                    { name: "Kumushrang", hex: "#d1d5db" }
-                ],
-                capacities: [
-                    { size: "42 mm GPS", price: 399 },
-                    { size: "46 mm GPS", price: 429 },
-                    { size: "46 mm Cellular", price: 529 }
-                ],
-                specs: [
-                    "Apple Watch tarixidagi eng katta va yorqin displey",
-                    "Suv harorati va chuqurlik datchiklari",
-                    "30 daqiqada 80% gacha tezkor quvvatlash",
-                    "Yurak urishi va uyqu sifatini 24/7 kuzatish"
-                ]
-            },
-            ipadpro: {
-                title: "iPad Pro 13",
-                subtitle: "M4 chipi. Atigi 5.1 mm qalinlik.",
-                colors: [
-                    { name: "Kosmik qora", hex: "#27272a" },
-                    { name: "Kumushrang", hex: "#e4e4e7" }
-                ],
-                capacities: [
-                    { size: "256 GB", price: 1299 },
-                    { size: "512 GB", price: 1499 },
-                    { size: "1 TB", price: 1899 }
-                ],
-                specs: [
-                    "Ikki qatlamli Tandem OLED Ultra Retina XDR displey",
-                    "Apple Pencil Pro va Magic Keyboard qoʻllab-quvvatlovi",
-                    "M4 chipining yangi avlod neyron dvigateli",
-                    "LiDAR skaneri va studiya sifatidagi mikrofonlar"
-                ]
-            },
-            airpods4: {
-                title: "AirPods 4",
-                subtitle: "H2 chipi va moslashuvchan audio.",
-                colors: [
-                    { name: "Oq", hex: "#f4f4f5" }
-                ],
-                capacities: [
-                    { size: "Standart", price: 129 },
-                    { size: "ANC bilan", price: 179 }
-                ],
-                specs: [
-                    "Faol shovqinni kamaytirish (ANC) va Shaffoflik rejimi",
-                    "Bosh harakatlari bilan Siri ga javob berish",
-                    "USB-C va simsiz quvvatlash gʻilofi (30 soatgacha)",
-                    "IP54 chang va suv tomchilaridan himoya"
-                ]
-            }
-        };
+      container.innerHTML = state.submissions.map((sub) => {
+        const reviews = sub.reviews || [];
+        return `
+          <div class="border border-mono-300 rounded-2xl p-4 bg-white space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-black text-white">
+                    ${escapeHtml(sub.skill)}
+                  </span>
+                  <span class="text-[11px] font-mono font-bold uppercase text-mono-600">
+                    Muallif: ${escapeHtml(sub.author)}
+                  </span>
+                </div>
+                <h4 class="font-extrabold text-sm sm:text-base mt-1.5">${escapeHtml(sub.topic)}</h4>
+              </div>
+              <button
+                type="button"
+                onclick="openReviewModal('${sub.id}')"
+                class="shrink-0 px-3 py-1.5 rounded-xl border border-black text-xs font-bold hover:bg-black hover:text-white transition-colors cursor-pointer"
+              >
+                + Band Tahlil
+              </button>
+            </div>
 
-        let currentProductKey = 'iphone16pro';
-        let selectedColor = '';
-        let selectedCapacity = null;
-        let cart = [];
+            <div class="p-3 rounded-xl bg-mono-50 border border-mono-200 text-xs sm:text-sm whitespace-pre-line leading-relaxed text-mono-900">
+              ${escapeHtml(sub.content)}
+            </div>
 
-        // Toggle Search Bar
-        function toggleSearch() {
-            const bar = document.getElementById('search-bar');
-            bar.classList.toggle('hidden');
-            if (!bar.classList.contains('hidden')) {
-                document.getElementById('search-input').focus();
-            }
-        }
+            ${reviews.length > 0 ? `
+              <div class="space-y-2 pt-2 border-t border-mono-200">
+                <div class="text-[10px] font-mono uppercase text-mono-500 font-bold">Qo'yilgan Band ballar va tahlillar:</div>
+                ${reviews.map((rev) => `
+                  <div class="p-3 rounded-xl bg-mono-900 text-white text-xs space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono uppercase text-[11px] text-mono-300">Tekshiruvchi: <strong>${escapeHtml(rev.reviewer)}</strong></span>
+                      <span class="px-2 py-0.5 rounded bg-white text-black font-black font-mono text-xs">BAND ${escapeHtml(rev.band)}</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1 text-[10px] font-mono text-mono-300 bg-mono-800 p-1.5 rounded-lg text-center">
+                      <div>TR/FC: <strong class="text-white">${escapeHtml(rev.criteria?.c1 || '-')}</strong></div>
+                      <div>CC: <strong class="text-white">${escapeHtml(rev.criteria?.c2 || '-')}</strong></div>
+                      <div>LR: <strong class="text-white">${escapeHtml(rev.criteria?.c3 || '-')}</strong></div>
+                      <div>GRA: <strong class="text-white">${escapeHtml(rev.criteria?.c4 || '-')}</strong></div>
+                    </div>
+                    <p class="text-mono-100 leading-relaxed pt-0.5">${escapeHtml(rev.feedback)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="text-[11px] font-mono text-mono-400">Hali baholanmagan — "+ Band Tahlil" tugmasini bosib ball qo'ying.</div>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
 
-        // Filter Quick Links in Search
-        function filterQuickLinks() {
-            const query = document.getElementById('search-input').value.toLowerCase();
-            const items = document.querySelectorAll('#quick-links li');
-            items.forEach(item => {
-                item.style.display = item.textContent.toLowerCase().includes(query) ? 'block' : 'none';
-            });
-        }
+    // ==========================================
+    // 9. YORDAMCHI FUNKSIYALAR
+    // ==========================================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-black text-white border border-mono-700 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg text-center transition-opacity duration-300';
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
 
-        // Toggle Mobile Navigation
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
 
-        // Open Quick-Buy Product Modal
-        function openProductModal(key) {
-            currentProductKey = key;
-            const prod = products[key];
-            document.getElementById('modal-title').textContent = prod.title;
-            document.getElementById('modal-subtitle').textContent = prod.subtitle;
-
-            // Render Color Swatches
-            const swatchContainer = document.getElementById('modal-swatches');
-            swatchContainer.innerHTML = '';
-            prod.colors.forEach((col, index) => {
-                const btn = document.createElement('button');
-                btn.className = `w-7 h-7 rounded-full border-2 transition-transform ${index === 0 ? 'scale-110 border-appleBlue' : 'border-gray-300'}`;
-                btn.style.backgroundColor = col.hex;
-                btn.title = col.name;
-                btn.onclick = () => selectColor(col, btn);
-                swatchContainer.appendChild(btn);
-            });
-            selectColor(prod.colors[0], swatchContainer.firstChild);
-
-            // Render Storage / Capacity Buttons
-            const capContainer = document.getElementById('modal-capacities');
-            capContainer.innerHTML = '';
-            prod.capacities.forEach((cap, index) => {
-                const btn = document.createElement('button');
-                btn.className = `py-2.5 px-2 rounded-xl border text-xs font-medium transition-all ${index === 0 ? 'border-appleBlue bg-appleBlue/5 text-appleBlue' : 'border-gray-300 text-appleTextDark hover:border-gray-400'}`;
-                btn.innerHTML = `<div>${cap.size}</div><div class="text-[11px] text-gray-500">$${cap.price}</div>`;
-                btn.onclick = () => selectCapacity(cap, btn);
-                capContainer.appendChild(btn);
-            });
-            selectCapacity(prod.capacities[0], capContainer.firstChild);
-
-            document.getElementById('product-modal').classList.remove('hidden');
-        }
-
-        function selectColor(colorObj, btnElement) {
-            selectedColor = colorObj.name;
-            const preview = document.getElementById('modal-color-preview');
-            preview.style.backgroundColor = colorObj.hex;
-            preview.style.color = (colorObj.hex === '#f4f4f5' || colorObj.hex === '#e5e5e3' || colorObj.hex === '#e4e4e7') ? '#1d1d1f' : '#ffffff';
-            preview.textContent = products[currentProductKey].title;
-            document.getElementById('modal-selected-color-name').textContent = `Rang: ${colorObj.name}`;
-
-            document.querySelectorAll('#modal-swatches button').forEach(b => {
-                b.classList.remove('scale-110', 'border-appleBlue');
-                b.classList.add('border-gray-300');
-            });
-            if (btnElement) {
-                btnElement.classList.add('scale-110', 'border-appleBlue');
-                btnElement.classList.remove('border-gray-300');
-            }
-        }
-
-        function selectCapacity(capObj, btnElement) {
-            selectedCapacity = capObj;
-            document.getElementById('modal-price').textContent = `$${capObj.price}`;
-
-            document.querySelectorAll('#modal-capacities button').forEach(b => {
-                b.classList.remove('border-appleBlue', 'bg-appleBlue/5', 'text-appleBlue');
-                b.classList.add('border-gray-300', 'text-appleTextDark');
-            });
-            if (btnElement) {
-                btnElement.classList.add('border-appleBlue', 'bg-appleBlue/5', 'text-appleBlue');
-                btnElement.classList.remove('border-gray-300', 'text-appleTextDark');
-            }
-        }
-
-        // Open Details ("Batafsil") Modal
-        function openDetailsModal(key) {
-            const prod = products[key];
-            document.getElementById('details-title').textContent = `${prod.title} — Asosiy imkoniyatlar`;
-            const list = document.getElementById('details-list');
-            list.innerHTML = prod.specs.map(spec => `
-                <li class="flex items-start gap-2.5">
-                    <span class="text-appleBlue font-bold">✓</span>
-                    <span>${spec}</span>
-                </li>
-            `).join('');
-            document.getElementById('details-modal').classList.remove('hidden');
-        }
-
-        // Add Item to Bag
-        function addToBag() {
-            const prod = products[currentProductKey];
-            cart.push({
-                title: prod.title,
-                color: selectedColor,
-                size: selectedCapacity.size,
-                price: selectedCapacity.price
-            });
-            updateBagBadge();
-            closeModal('product-modal');
-            showToast(`${prod.title} savatga qoʻshildi!`);
-        }
-
-        function updateBagBadge() {
-            const badge = document.getElementById('bag-badge');
-            if (cart.length > 0) {
-                badge.textContent = cart.length;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
-        }
-
-        function openBagModal() {
-            const container = document.getElementById('bag-items');
-            const footer = document.getElementById('bag-footer');
-            if (cart.length === 0) {
-                container.innerHTML = '<p class="text-sm text-appleTextGray">Savatingiz hozircha boʻsh.</p>';
-                footer.classList.add('hidden');
-            } else {
-                let total = 0;
-                container.innerHTML = cart.map((item, idx) => {
-                    total += item.price;
-                    return `
-                        <div class="flex items-center justify-between bg-appleGray p-3 rounded-2xl">
-                            <div>
-                                <p class="text-sm font-semibold text-appleTextDark">${item.title}</p>
-                                <p class="text-xs text-appleTextGray">${item.color} • ${item.size}</p>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="text-sm font-bold">$${item.price}</span>
-                                <button onclick="removeFromBag(${idx})" class="text-xs text-red-500 hover:underline">Oʻchirish</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-                document.getElementById('bag-total').textContent = `$${total}`;
-                footer.classList.remove('hidden');
-            }
-            document.getElementById('bag-modal').classList.remove('hidden');
-        }
-
-        function removeFromBag(index) {
-            cart.splice(index, 1);
-            updateBagBadge();
-            openBagModal();
-        }
-
-        function checkoutOrder() {
-            cart = [];
-            updateBagBadge();
-            closeModal('bag-modal');
-            showToast("Buyurtmangiz qabul qilindi! Rahmat.");
-        }
-
-        // Trade-In Modal Functions
-        function openTradeInModal() {
-            document.getElementById('tradein-modal').classList.remove('hidden');
-        }
-
-        function calculateTradeIn() {
-            const val = document.getElementById('tradein-select').value;
-            document.getElementById('tradein-value').textContent = `$${val}`;
-        }
-
-        // Close Any Modal
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
-        }
-
-        // Toast Helper
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3000);
-        }
-    </script>
+    // Ilovani ishga tushirish
+    initCloudSync();
+  </script>
 </body>
 </html>
